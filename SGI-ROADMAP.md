@@ -32,8 +32,16 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - La cédula está en Fenicio y en Mercado Libre, que la tiene porque factura esas ventas. La búsqueda por cédula tiene que cubrir los pedidos de los dos canales.
   - Solo se sugieren pedidos de los últimos 90 días, igual que en SGI-004.
 - **A confirmar con Leo:** de dónde se toma el cliente con su cédula: del sistema de facturación o de Fenicio. Leo va a pasar ese dato o ese acceso; se define antes de implementar.
-- **Preguntas abiertas:**
-  - ¿Cómo comparamos nombres con distinta escritura (tildes, segundo apellido)?
+- **Reglas de coincidencia (definidas):**
+  - **Si hay cédula, manda la cédula.** Alcanza con ella para identificar al cliente.
+  - **Sin cédula, el nombre solo no alcanza** (hay muchos "Fernando Delgado"). Se busca nombre más artículo, siempre dentro de los últimos 90 días: "este artículo, comprado por Fernando Delgado, en los últimos 90 días". Así se acota a pocos candidatos.
+  - Los nombres se comparan sin tildes y sin distinguir mayúsculas.
+- **Campo de cédula:**
+  - Se escribe de muchas formas (por ejemplo `1.234.567-8`, `12345678` o `1234567 8`): con puntos en los miles, guion o espacio antes del dígito verificador.
+  - Al ingresarla, el campo le quita todo el formato y deja solo los números, dígito verificador incluido, escritos igual que en la base. Así coincide siempre.
+  - Las cédulas de la base se comparan con el mismo formato, sin puntos, guion ni espacios.
+  - Si la cédula no es válida (dígito verificador incorrecto o largo equivocado), el campo lo avisa.
+  - Va junto con la confirmación de Leo: hay que ver cómo está guardada la cédula en la fuente que se use.
 
 ### SGI-002 · Registrar qué operador cargó cada devolución
 
