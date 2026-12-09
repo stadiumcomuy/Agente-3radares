@@ -81,8 +81,8 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - Si no hay ventas en esos 90 días, lo dice claramente y deja buscar a mano.
 - **Respuestas:**
   - Teléfonos: se normalizan igual que la cédula. Se sacan espacios, guiones, `+598` y el 0 inicial, y se comparan los 8 números que quedan (`+598 99 123 456`, `099123456` y `99 123 456` son el mismo).
+  - Si el email y el teléfono llevan a clientes distintos, se muestran los dos y cada sugerencia indica si salió por email o por teléfono. **El email tiene prioridad**: es el dato obligatorio en Fenicio, de donde salen los emails, así que es el más confiable. Primero van las coincidencias por email y después las de teléfono.
 - **A confirmar con Leo:** cómo vienen guardados los teléfonos (y los emails) en la base que pase Leo. La normalización se ajusta a ese formato: lo que llega de Arrow se transforma para que quede igual que en la base.
 - **Preguntas abiertas:**
-  - Si el email y el teléfono llevan a clientes distintos, ¿mostramos los dos o priorizamos uno?
   - ¿Dejamos los 90 días fijos o como un valor que se pueda configurar?
 - **Nota:** usa la misma lógica de "datos de contacto → pedidos candidatos" que SGI-001 (cédula y nombre). Conviene que las dos compartan un solo servicio de búsqueda de pedidos.
