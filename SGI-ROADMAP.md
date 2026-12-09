@@ -25,15 +25,15 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **Criterio de aceptación:**
   - Se puede buscar por cédula, por nombre o por ambos.
   - Se puede agregar el artículo (SKU, modelo, talle) para acotar los resultados.
-  - Se muestran los pedidos candidatos con fecha, artículos y estado, ordenados por qué tan bien coinciden.
+  - Se muestran los pedidos candidatos de los últimos 90 días con fecha, artículos y estado, ordenados por qué tan bien coinciden.
   - El operador confirma uno y la devolución queda asociada a ese cliente y ese pedido.
   - Si no hay coincidencias, se puede guardar igual como "sin identificar" con los datos que hay.
 - **Respuestas:**
   - La cédula está en Fenicio y en Mercado Libre, que la tiene porque factura esas ventas. La búsqueda por cédula tiene que cubrir los pedidos de los dos canales.
+  - Solo se sugieren pedidos de los últimos 90 días, igual que en SGI-004.
 - **A confirmar con Leo:** de dónde se toma el cliente con su cédula: del sistema de facturación o de Fenicio. Leo va a pasar ese dato o ese acceso; se define antes de implementar.
 - **Preguntas abiertas:**
   - ¿Cómo comparamos nombres con distinta escritura (tildes, segundo apellido)?
-  - ¿Ponemos un límite de antigüedad a los pedidos candidatos?
 
 ### SGI-002 · Registrar qué operador cargó cada devolución
 
