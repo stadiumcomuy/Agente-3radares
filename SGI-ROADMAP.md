@@ -112,9 +112,13 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **Criterio de aceptación:**
   - Hay una tarjeta por courier con los números de arriba, actualizados con el tracking.
   - Cada tarjeta tiene un botón "Copiar resumen" que copia el texto del día al portapapeles, con un formato que se vea bien pegado tanto en un mail como en WhatsApp (texto simple, sin tablas).
+  - Al copiar el resumen se registra un evento **"reclamo al courier"** en cada pedido incluido, con fecha y hora, courier y usuario (Will).
+  - En el detalle de cada pedido se ven sus reclamos ("reclamado a DAC el 09/12 y el 11/12"), y en la tarjeta del courier cuántos reclamos lleva cada pedido vencido.
+  - Estos registros no se editan ni se borran: son la base para automatizar los reclamos el año que viene.
   - Cada número abre la lista filtrada de los pedidos que cuenta.
   - Los vencidos se destacan.
 - **Cuándo:** segunda etapa, cuando los levantes ya estén sistematizados en el SGI.
+- **Nota:** el registro de reclamos sigue la misma idea que el historial de SGI-002 (quién hizo qué y cuándo, sin poder borrarlo). Conviene que los dos usen el mismo registro de eventos.
 - **Respuestas:**
   - Couriers con tracking en el SGI hoy, cada uno con su propia tarjeta:
     1. DAC
@@ -122,7 +126,8 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
     3. PedidosYa
     4. Mercado Libre (envíos de Mercado Libre)
     5. Flex (Mercado Libre Flex), separado de Mercado Libre
-  - Registro de reclamos: no se lleva un registro dentro de la tarjeta. La comunicación con el courier es el resumen diario para copiar y pegar.
+  - Registro de reclamos: cada vez que Will copia el resumen queda registrado un reclamo en cada pedido incluido, para después poder ver "lo reclamé tal día y tal día". El objetivo a mediano plazo (2027) es automatizar estos reclamos, y para eso estos registros tienen que existir desde ahora.
+  - El reclamo se registra al copiar el resumen. El SGI no puede saber si después se mandó o no, así que copiar cuenta como reclamar.
   - Fecha prometida: no sale de Fenicio, Mercado Libre ni del courier. Es una definición propia (el plazo prometido) que casi seguro ya está configurada en el SGI. Al implementar, verificar dónde está y usar esa misma regla. Si no existe, se define ahí.
   - Falta integrar **Hop**: se trabaja aparte en SGI-006. Hasta que esté integrado, su tarjeta no tiene datos.
 
