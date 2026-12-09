@@ -116,9 +116,9 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
     3. PedidosYa
     4. Mercado Libre (envíos de Mercado Libre)
     5. Flex (Mercado Libre Flex), separado de Mercado Libre
+  - Fecha prometida: no sale de Fenicio, Mercado Libre ni del courier. Es una definición propia (el plazo prometido) que ya estaría configurada en el SGI. Al implementar, verificar dónde está y usar esa misma regla. Si no existe, se define ahí.
   - Falta integrar **Hop**: se trabaja aparte en SGI-006. Hasta que esté integrado, su tarjeta no tiene datos.
 - **Preguntas abiertas:**
-  - ¿De dónde sale la "fecha prometida" al cliente: de Fenicio, de Mercado Libre, del courier?
   - ¿Conviene que Will pueda anotar en la tarjeta del courier la fecha del último reclamo y qué le respondieron, para dejar constancia del seguimiento?
 
 ### SGI-006 · Integrar el tracking de Hop al SGI
