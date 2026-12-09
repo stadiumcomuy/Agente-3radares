@@ -108,7 +108,9 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - Cada número abre la lista filtrada de los pedidos que cuenta.
   - Los vencidos se destacan.
 - **Cuándo:** segunda etapa, cuando los levantes ya estén sistematizados en el SGI.
+- **Respuestas:**
+  - Tracking: hoy hay tres couriers integrados al SGI con su tracking. Falta integrar un cuarto, y hasta entonces su tarjeta no tiene datos. Esa integración es requisito para que la mesa esté completa.
 - **Preguntas abiertas:**
-  - ¿El SGI ya recibe hoy el tracking de cada courier (estado del paquete, entregado o no)? ¿De qué couriers?
+  - ¿Cuáles son los tres couriers integrados y cuál es el cuarto que falta?
   - ¿De dónde sale la "fecha prometida" al cliente: de Fenicio, de Mercado Libre, del courier?
   - ¿Conviene que Will pueda anotar en la tarjeta del courier la fecha del último reclamo y qué le respondieron, para dejar constancia del seguimiento?
