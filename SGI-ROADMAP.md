@@ -28,8 +28,9 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - Se muestran los pedidos candidatos con fecha, artículos y estado, ordenados por qué tan bien coinciden.
   - El operador confirma uno y la devolución queda asociada a ese cliente y ese pedido.
   - Si no hay coincidencias, se puede guardar igual como "sin identificar" con los datos que hay.
+- **Respuestas:**
+  - La cédula está guardada en Fenicio: la búsqueda por cédula tiene que consultar Fenicio, o una copia de esos datos en el SGI.
 - **Preguntas abiertas:**
-  - ¿La cédula está guardada en el cliente o en el pedido?
   - ¿Cómo comparamos nombres con distinta escritura (tildes, segundo apellido)?
   - ¿Ponemos un límite de antigüedad a los pedidos candidatos?
 
