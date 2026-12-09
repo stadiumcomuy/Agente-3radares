@@ -104,8 +104,14 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - cuántos de esos todavía no entregó, y cuántos ya pasaron la fecha prometida al cliente;
   - qué antigüedad tienen (por ejemplo: hasta 3 días, de 4 a 7, más de 7).
   - Al tocar la tarjeta se abre la lista de esos pedidos, con el filtro ya puesto, para tenerla a mano cuando le reclama al courier.
+- **Resumen diario para el courier:** igual que hoy con los levantes, cada tarjeta genera un resumen del día listo para copiar y pegar. Will lo manda al courier por mail o por WhatsApp, sin armar nada a mano. Por ejemplo:
+  > **DAC · pendientes de entrega al 09/12**
+  > Tenés 25 paquetes sin entregar; 10 vencidos de la fecha prometida.
+  > Vencidos: 12345 (guía 998877, 5 días) · 12350 (guía 998880, 3 días) · …
+  > ¿Nos confirmás el estado y la fecha de entrega de cada uno?
 - **Criterio de aceptación:**
   - Hay una tarjeta por courier con los números de arriba, actualizados con el tracking.
+  - Cada tarjeta tiene un botón "Copiar resumen" que copia el texto del día al portapapeles, con un formato que se vea bien pegado tanto en un mail como en WhatsApp (texto simple, sin tablas).
   - Cada número abre la lista filtrada de los pedidos que cuenta.
   - Los vencidos se destacan.
 - **Cuándo:** segunda etapa, cuando los levantes ya estén sistematizados en el SGI.
@@ -116,10 +122,9 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
     3. PedidosYa
     4. Mercado Libre (envíos de Mercado Libre)
     5. Flex (Mercado Libre Flex), separado de Mercado Libre
+  - Registro de reclamos: no se lleva un registro dentro de la tarjeta. La comunicación con el courier es el resumen diario para copiar y pegar.
   - Fecha prometida: no sale de Fenicio, Mercado Libre ni del courier. Es una definición propia (el plazo prometido) que casi seguro ya está configurada en el SGI. Al implementar, verificar dónde está y usar esa misma regla. Si no existe, se define ahí.
   - Falta integrar **Hop**: se trabaja aparte en SGI-006. Hasta que esté integrado, su tarjeta no tiene datos.
-- **Preguntas abiertas:**
-  - ¿Conviene que Will pueda anotar en la tarjeta del courier la fecha del último reclamo y qué le respondieron, para dejar constancia del seguimiento?
 
 ### SGI-006 · Integrar el tracking de Hop al SGI
 
