@@ -72,7 +72,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 ### SGI-004 · Sugerir los últimos pedidos del cliente a partir del email o el teléfono que manda Arrow
 
 - **Área:** integración con Arrow (endpoint)
-- **Contexto:** Arrow manda nombre, teléfono y email, o a veces solo uno de los dos (email o teléfono). Hoy, quien atiende desde ese endpoint tiene que preguntarle el número de pedido al cliente.
+- **Contexto:** Arrow es la herramienta por donde entran las consultas de los clientes (WhatsApp, chat). Arrow manda nombre, teléfono y email, o a veces solo uno de los dos (email o teléfono). Hoy, quien atiende desde ese endpoint tiene que preguntarle el número de pedido al cliente.
 - **Qué se pide:** si llega email o teléfono, el SGI busca las ventas asociadas y sugiere el pedido, para que quien atiende llegue directo sin preguntárselo al cliente.
 - **Criterio de aceptación:**
   - Busca por email, por teléfono o por ambos, según lo que llegue.
