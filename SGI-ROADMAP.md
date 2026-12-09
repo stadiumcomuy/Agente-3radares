@@ -14,7 +14,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | SGI-002 | Devoluciones | func | P1 | Registrar quién hace cada cosa en las devoluciones (alta y cambios) | pendiente |
 | SGI-003 | Devoluciones | func | P2 | Identificar la devolución por número de pedido, además de la guía | pendiente |
 | SGI-004 | Integración Arrow | func | P2 | Sugerir los últimos pedidos del cliente a partir del email o el teléfono que manda Arrow | pendiente |
-| SGI-005 | Envíos y couriers | ux | P3 | Darle valor a la mesa del usuario de envíos o fusionarla con la bandeja de mapeo de couriers | pendiente (a evaluar) |
+| SGI-005 | Envíos y couriers | ux | P3 | Mesa de envíos: resumen por courier de paquetes en su poder sin entregar (segunda etapa) | pendiente |
 
 ## Detalle
 
@@ -88,20 +88,27 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **Rendimiento:** con 90 días el volumen no debería ser problema: la búsqueda filtra primero por un email o teléfono concreto, que devuelve pocos pedidos por cliente. Para que sea rápida, email, teléfono, cédula y fecha tienen que estar indexados. Si se consulta la API de Fenicio en vivo en vez de una copia local, la demora depende de la API, no de la ventana de días.
 - **Nota:** usa la misma lógica de "datos de contacto → pedidos candidatos" que SGI-001 (cédula y nombre). Conviene que las dos compartan un solo servicio de búsqueda de pedidos.
 
-### SGI-005 · Darle valor a la mesa del usuario de envíos o fusionarla con la bandeja de mapeo de couriers
+### SGI-005 · Mesa de envíos: resumen de lo que tiene cada courier sin entregar
 
 - **Área:** envíos y couriers
-- **Contexto:** el operador de envíos y couriers tiene dos páginas:
-  - **Bandeja de mapeo de couriers:** donde se hace el seguimiento de los couriers. Está trabajada y es donde se hace el trabajo.
-  - **Mesa del usuario de envíos y couriers:** no está optimizada y hoy no aporta valor.
-- **Qué se pide:** evaluar y elegir uno de dos caminos.
-  - **A. La mesa como resumen y la bandeja para trabajar.** La mesa pasa a ser el punto de entrada: muestra contadores y alertas, y cada uno lleva a la bandeja ya filtrada. Ejemplos: envíos sin mapear, envíos trabados o sin movimiento hace X días, demorados por courier, devueltos al remitente, y qué hay pendiente hoy contra lo resuelto. El trabajo sigue en la bandeja.
-  - **B. La bandeja se convierte en la mesa.** Se elimina la mesa actual y la bandeja pasa a ser la página principal del operador. Así hay una sola página y no se duplica nada.
-- **Cómo decidir:**
-  - Si el operador tiene otras tareas además del mapeo de couriers, o hay que ver el estado general de los envíos de un vistazo, conviene A.
-  - Si su trabajo es solo la bandeja, conviene B: una página menos.
-  - En ningún caso la mesa debería repetir la lista de la bandeja.
+- **Quién la usa:** Will, el operador de envíos y couriers.
+- **Contexto:** Will tiene dos páginas:
+  - **Bandeja de mapeo de couriers (está trabajada):** la usa para que se cumplan los levantes. Cruza tres cosas por plataforma: los levantes que deberían generarse, los que se generaron en el cross-docking y los que se cumplieron o no. Su objetivo es que los couriers pasen por cada sucursal a levantar los pedidos preparados.
+  - **Mesa del usuario de envíos y couriers (no está optimizada):** hoy no aporta valor.
+  - La otra punta del proceso hoy no se sigue: los paquetes que ya tiene el courier y que todavía no le entregó al cliente.
+- **Decisión:** camino A. La bandeja sigue siendo donde se trabajan los levantes. La mesa pasa a ser el resumen de la segunda etapa del trabajo de Will: controlar lo que cada courier tiene en su poder y no entregó.
+- **Cómo se usa:** no es un trabajo pedido por pedido. Es un control para poder decir "lo tengo bajo control" y reclamarle al courier. Will habla con cada courier (todos los días o una vez por semana, a definir) y le dice, por ejemplo: "¿qué pasa que tenés 10 pedidos vencidos de la fecha prometida?". Necesita saber cuáles son y por qué están así, nada más.
+- **Qué se pide:** una tarjeta por courier, con los datos tomados del tracking de cada courier:
+  - cuántos paquetes tiene en su poder;
+  - cuántos de esos todavía no entregó, y cuántos ya pasaron la fecha prometida al cliente;
+  - qué antigüedad tienen (por ejemplo: hasta 3 días, de 4 a 7, más de 7).
+  - Al tocar la tarjeta se abre la lista de esos pedidos, con el filtro ya puesto, para tenerla a mano cuando le reclama al courier.
+- **Criterio de aceptación:**
+  - Hay una tarjeta por courier con los números de arriba, actualizados con el tracking.
+  - Cada número abre la lista filtrada de los pedidos que cuenta.
+  - Los vencidos se destacan.
+- **Cuándo:** segunda etapa, cuando los levantes ya estén sistematizados en el SGI.
 - **Preguntas abiertas:**
-  - ¿Qué muestra hoy la mesa?
-  - ¿Ese operador tiene otras tareas además del mapeo y el seguimiento de couriers?
-  - ¿Algún jefe o supervisor usa la mesa para ver cómo va el área?
+  - ¿El SGI ya recibe hoy el tracking de cada courier (estado del paquete, entregado o no)? ¿De qué couriers?
+  - ¿De dónde sale la "fecha prometida" al cliente: de Fenicio, de Mercado Libre, del courier?
+  - ¿Conviene que Will pueda anotar en la tarjeta del courier la fecha del último reclamo y qué le respondieron, para dejar constancia del seguimiento?
