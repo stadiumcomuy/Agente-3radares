@@ -15,6 +15,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | SGI-003 | Devoluciones | func | P2 | Identificar la devolución por número de pedido, además de la guía | pendiente |
 | SGI-004 | Integración Arrow | func | P2 | Sugerir los últimos pedidos del cliente a partir del email o el teléfono que manda Arrow | pendiente |
 | SGI-005 | Envíos y couriers | ux | P3 | Mesa de envíos: resumen por courier de paquetes en su poder sin entregar (segunda etapa) | pendiente |
+| SGI-006 | Envíos y couriers | func | P2 | Integrar el tracking de Hop al SGI | pendiente |
 
 ## Detalle
 
@@ -111,11 +112,24 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **Respuestas:**
   - Couriers con tracking en el SGI hoy, cada uno con su propia tarjeta:
     1. DAC
-    2. West (nombre a confirmar: ¿es UES?)
+    2. UES
     3. PedidosYa
     4. Mercado Libre (envíos de Mercado Libre)
     5. Flex (Mercado Libre Flex), separado de Mercado Libre
-  - Falta integrar **Hop**. Hasta que esté integrado, su tarjeta no tiene datos. Esa integración es requisito para que la mesa esté completa (puede ir como ítem aparte).
+  - Falta integrar **Hop**: se trabaja aparte en SGI-006. Hasta que esté integrado, su tarjeta no tiene datos.
 - **Preguntas abiertas:**
   - ¿De dónde sale la "fecha prometida" al cliente: de Fenicio, de Mercado Libre, del courier?
   - ¿Conviene que Will pueda anotar en la tarjeta del courier la fecha del último reclamo y qué le respondieron, para dejar constancia del seguimiento?
+
+### SGI-006 · Integrar el tracking de Hop al SGI
+
+- **Área:** envíos y couriers
+- **Contexto:** DAC, UES, PedidosYa, Mercado Libre y Flex ya mandan su tracking al SGI. Hop todavía no.
+- **Qué se pide:** integrar el tracking de Hop igual que el de los otros couriers, para que sus envíos aparezcan en la bandeja de mapeo y en la mesa de envíos (SGI-005).
+- **Criterio de aceptación:**
+  - Los envíos despachados por Hop se asocian a su pedido en el SGI.
+  - El estado de cada envío de Hop (levantado, en camino, entregado, devuelto, etc.) se actualiza en el SGI, convertido a los mismos estados que usan los otros couriers.
+  - Hop aparece en la bandeja de mapeo y tiene su tarjeta en la mesa de envíos, igual que los demás.
+- **Preguntas abiertas:**
+  - ¿Hop tiene API o webhook de tracking? ¿Quién consigue el acceso y la documentación?
+  - ¿Con qué número se identifica un envío en Hop (guía propia, número de pedido)?
