@@ -79,8 +79,10 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - Devuelve las 2 o 3 últimas ventas (la más reciente primero), solo de los últimos 90 días.
   - Cada sugerencia muestra número de pedido, fecha, artículos y estado, y lleva al pedido con un clic.
   - Si no hay ventas en esos 90 días, lo dice claramente y deja buscar a mano.
+- **Respuestas:**
+  - Teléfonos: se normalizan igual que la cédula. Se sacan espacios, guiones, `+598` y el 0 inicial, y se comparan los 8 números que quedan (`+598 99 123 456`, `099123456` y `99 123 456` son el mismo).
+- **A confirmar con Leo:** cómo vienen guardados los teléfonos (y los emails) en la base que pase Leo. La normalización se ajusta a ese formato: lo que llega de Arrow se transforma para que quede igual que en la base.
 - **Preguntas abiertas:**
-  - Teléfonos: ¿cómo comparamos números escritos distinto (+598, el 0 inicial, espacios)?
   - Si el email y el teléfono llevan a clientes distintos, ¿mostramos los dos o priorizamos uno?
   - ¿Dejamos los 90 días fijos o como un valor que se pueda configurar?
 - **Nota:** usa la misma lógica de "datos de contacto → pedidos candidatos" que SGI-001 (cédula y nombre). Conviene que las dos compartan un solo servicio de búsqueda de pedidos.
