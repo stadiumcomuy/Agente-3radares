@@ -11,7 +11,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | ID | Área | Tipo | Prio | Título | Estado |
 |---|---|---|---|---|---|
 | SGI-001 | Devoluciones | func | P2 | Sugerir cliente y pedido a partir del remitente y el artículo | pendiente |
-| SGI-002 | Devoluciones | func | P1 | Registrar qué operador cargó cada devolución | pendiente |
+| SGI-002 | Devoluciones | func | P1 | Registrar quién hace cada cosa en las devoluciones (alta y cambios) | pendiente |
 | SGI-003 | Devoluciones | func | P2 | Identificar la devolución por número de pedido, además de la guía | pendiente |
 | SGI-004 | Integración Arrow | func | P2 | Sugerir los últimos pedidos del cliente a partir del email o el teléfono que manda Arrow | pendiente |
 
@@ -43,17 +43,20 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - Si la cédula no es válida (dígito verificador incorrecto o largo equivocado), el campo lo avisa.
   - Va junto con la confirmación de Leo: hay que ver cómo está guardada la cédula en la fuente que se use.
 
-### SGI-002 · Registrar qué operador cargó cada devolución
+### SGI-002 · Registrar quién hace cada cosa en las devoluciones
 
 - **Área:** devoluciones (alta y cambios)
-- **Contexto:** hace falta saber quién cargó cada devolución para que esa persona se haga responsable.
-- **Qué se pide:** guardar automáticamente el usuario que crea la devolución, sin que nadie lo escriba a mano, y mostrarlo en la tarjeta.
+- **Contexto:** hace falta saber quién cargó cada devolución, y quién hizo cada cambio después, para que cada uno se haga responsable de lo que hizo.
+- **Qué se pide:** el sistema guarda solo, sin que nadie lo escriba, qué usuario hizo cada acción sobre una devolución y cuándo. Se ve en la tarjeta.
 - **Criterio de aceptación:**
   - Al crear una devolución se guardan el operador y la fecha y hora, tomados de la sesión.
-  - La tarjeta y el detalle muestran quién la cargó.
+  - Cada cambio posterior (mover de columna, editar datos, asociar o cambiar el pedido, comentar, cerrar) queda en un historial con operador, fecha y hora, y qué cambió (de qué valor a qué valor).
+  - El historial no se puede editar ni borrar.
+  - La tarjeta muestra quién la cargó; el detalle muestra el historial completo.
   - Se puede filtrar el tablero por operador.
+- **Respuestas:**
+  - Sí se registra quién hace cada cosa, no solo quién la cargó.
 - **Preguntas abiertas:**
-  - ¿Guardamos también quién hizo cada cambio después (mover de columna, editar), como historial?
   - Las devoluciones que ya existen no tienen operador: ¿las marcamos como "sin dato"?
 
 ### SGI-003 · Identificar la devolución por número de pedido, además de la guía
