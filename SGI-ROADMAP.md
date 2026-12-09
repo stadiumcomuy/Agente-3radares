@@ -14,6 +14,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | SGI-002 | Devoluciones | func | P1 | Registrar quién hace cada cosa en las devoluciones (alta y cambios) | pendiente |
 | SGI-003 | Devoluciones | func | P2 | Identificar la devolución por número de pedido, además de la guía | pendiente |
 | SGI-004 | Integración Arrow | func | P2 | Sugerir los últimos pedidos del cliente a partir del email o el teléfono que manda Arrow | pendiente |
+| SGI-005 | Envíos y couriers | ux | P3 | Darle valor a la mesa del usuario de envíos o fusionarla con la bandeja de mapeo de couriers | pendiente (a evaluar) |
 
 ## Detalle
 
@@ -86,3 +87,21 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **A confirmar con Leo:** cómo vienen guardados los teléfonos (y los emails) en la base que pase Leo. La normalización se ajusta a ese formato: lo que llega de Arrow se transforma para que quede igual que en la base.
 - **Rendimiento:** con 90 días el volumen no debería ser problema: la búsqueda filtra primero por un email o teléfono concreto, que devuelve pocos pedidos por cliente. Para que sea rápida, email, teléfono, cédula y fecha tienen que estar indexados. Si se consulta la API de Fenicio en vivo en vez de una copia local, la demora depende de la API, no de la ventana de días.
 - **Nota:** usa la misma lógica de "datos de contacto → pedidos candidatos" que SGI-001 (cédula y nombre). Conviene que las dos compartan un solo servicio de búsqueda de pedidos.
+
+### SGI-005 · Darle valor a la mesa del usuario de envíos o fusionarla con la bandeja de mapeo de couriers
+
+- **Área:** envíos y couriers
+- **Contexto:** el operador de envíos y couriers tiene dos páginas:
+  - **Bandeja de mapeo de couriers:** donde se hace el seguimiento de los couriers. Está trabajada y es donde se hace el trabajo.
+  - **Mesa del usuario de envíos y couriers:** no está optimizada y hoy no aporta valor.
+- **Qué se pide:** evaluar y elegir uno de dos caminos.
+  - **A. La mesa como resumen y la bandeja para trabajar.** La mesa pasa a ser el punto de entrada: muestra contadores y alertas, y cada uno lleva a la bandeja ya filtrada. Ejemplos: envíos sin mapear, envíos trabados o sin movimiento hace X días, demorados por courier, devueltos al remitente, y qué hay pendiente hoy contra lo resuelto. El trabajo sigue en la bandeja.
+  - **B. La bandeja se convierte en la mesa.** Se elimina la mesa actual y la bandeja pasa a ser la página principal del operador. Así hay una sola página y no se duplica nada.
+- **Cómo decidir:**
+  - Si el operador tiene otras tareas además del mapeo de couriers, o hay que ver el estado general de los envíos de un vistazo, conviene A.
+  - Si su trabajo es solo la bandeja, conviene B: una página menos.
+  - En ningún caso la mesa debería repetir la lista de la bandeja.
+- **Preguntas abiertas:**
+  - ¿Qué muestra hoy la mesa?
+  - ¿Ese operador tiene otras tareas además del mapeo y el seguimiento de couriers?
+  - ¿Algún jefe o supervisor usa la mesa para ver cómo va el área?
