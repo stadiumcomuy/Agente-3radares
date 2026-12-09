@@ -13,6 +13,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | SGI-001 | Devoluciones | func | P2 | Sugerir cliente y pedido a partir del remitente y el artículo | pendiente |
 | SGI-002 | Devoluciones | func | P1 | Registrar qué operador cargó cada devolución | pendiente |
 | SGI-003 | Devoluciones | func | P2 | Identificar la devolución por número de pedido, además de la guía | pendiente |
+| SGI-004 | Integración Arrow | func | P2 | Sugerir los últimos pedidos del cliente a partir del email o el teléfono que manda Arrow | pendiente |
 
 ## Detalle
 
@@ -55,3 +56,19 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - Al encontrar el pedido se completan cliente, artículos y guía, si la tiene.
   - En el tablero también se puede buscar por número de pedido.
 - **Nota:** va junto con SGI-001; las tres formas de identificar (guía, pedido, remitente más artículo) podrían quedar en un solo buscador.
+
+### SGI-004 · Sugerir los últimos pedidos del cliente a partir del email o el teléfono que manda Arrow
+
+- **Área:** integración con Arrow (endpoint)
+- **Contexto:** Arrow manda nombre, teléfono y email, o a veces solo uno de los dos (email o teléfono). Hoy, quien atiende desde ese endpoint tiene que preguntarle el número de pedido al cliente.
+- **Qué se pide:** si llega email o teléfono, el SGI busca las ventas asociadas y sugiere el pedido, para que quien atiende llegue directo sin preguntárselo al cliente.
+- **Criterio de aceptación:**
+  - Busca por email, por teléfono o por ambos, según lo que llegue.
+  - Devuelve la última venta y hasta 2 o 3 más, de los últimos 90 días como máximo, de la más nueva a la más vieja.
+  - Cada sugerencia muestra número de pedido, fecha, artículos y estado, y lleva al pedido con un clic.
+  - Si no hay ventas en esos 90 días, lo dice claramente y deja buscar a mano.
+- **Preguntas abiertas:**
+  - Teléfonos: ¿cómo comparamos números escritos distinto (+598, el 0 inicial, espacios)?
+  - Si el email y el teléfono llevan a clientes distintos, ¿mostramos los dos o priorizamos uno?
+  - ¿Dejamos los 90 días fijos o como un valor que se pueda configurar?
+- **Nota:** usa la misma lógica de "datos de contacto → pedidos candidatos" que SGI-001 (cédula y nombre). Conviene que las dos compartan un solo servicio de búsqueda de pedidos.
