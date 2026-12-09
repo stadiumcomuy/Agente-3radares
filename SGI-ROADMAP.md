@@ -109,8 +109,13 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - Los vencidos se destacan.
 - **Cuándo:** segunda etapa, cuando los levantes ya estén sistematizados en el SGI.
 - **Respuestas:**
-  - Tracking: hoy hay tres couriers integrados al SGI con su tracking. Falta integrar un cuarto, y hasta entonces su tarjeta no tiene datos. Esa integración es requisito para que la mesa esté completa.
+  - Couriers con tracking en el SGI hoy, cada uno con su propia tarjeta:
+    1. DAC
+    2. West (nombre a confirmar: ¿es UES?)
+    3. PedidosYa
+    4. Mercado Libre (envíos de Mercado Libre)
+    5. Flex (Mercado Libre Flex), separado de Mercado Libre
+  - Falta integrar **Hop**. Hasta que esté integrado, su tarjeta no tiene datos. Esa integración es requisito para que la mesa esté completa (puede ir como ítem aparte).
 - **Preguntas abiertas:**
-  - ¿Cuáles son los tres couriers integrados y cuál es el cuarto que falta?
   - ¿De dónde sale la "fecha prometida" al cliente: de Fenicio, de Mercado Libre, del courier?
   - ¿Conviene que Will pueda anotar en la tarjeta del courier la fecha del último reclamo y qué le respondieron, para dejar constancia del seguimiento?
