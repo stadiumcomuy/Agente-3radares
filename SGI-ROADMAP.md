@@ -29,7 +29,8 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - El operador confirma uno y la devolución queda asociada a ese cliente y ese pedido.
   - Si no hay coincidencias, se puede guardar igual como "sin identificar" con los datos que hay.
 - **Respuestas:**
-  - La cédula está en dos lugares: en Fenicio y en Mercado Libre, que la tiene porque factura esas ventas. La búsqueda por cédula tiene que cubrir los pedidos de los dos canales, consultándolos o con una copia de esos datos en el SGI.
+  - La cédula está en Fenicio y en Mercado Libre, que la tiene porque factura esas ventas. La búsqueda por cédula tiene que cubrir los pedidos de los dos canales.
+- **A confirmar con Leo:** de dónde se toma el cliente con su cédula: del sistema de facturación o de Fenicio. Leo va a pasar ese dato o ese acceso; se define antes de implementar.
 - **Preguntas abiertas:**
   - ¿Cómo comparamos nombres con distinta escritura (tildes, segundo apellido)?
   - ¿Ponemos un límite de antigüedad a los pedidos candidatos?
