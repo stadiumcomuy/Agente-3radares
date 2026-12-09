@@ -64,7 +64,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **Qué se pide:** si llega email o teléfono, el SGI busca las ventas asociadas y sugiere el pedido, para que quien atiende llegue directo sin preguntárselo al cliente.
 - **Criterio de aceptación:**
   - Busca por email, por teléfono o por ambos, según lo que llegue.
-  - Devuelve la última venta y hasta 2 o 3 más, de los últimos 90 días como máximo, de la más nueva a la más vieja.
+  - Devuelve las 2 o 3 últimas ventas (la más reciente primero), solo de los últimos 90 días.
   - Cada sugerencia muestra número de pedido, fecha, artículos y estado, y lleva al pedido con un clic.
   - Si no hay ventas en esos 90 días, lo dice claramente y deja buscar a mano.
 - **Preguntas abiertas:**
