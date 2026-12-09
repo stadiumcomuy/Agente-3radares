@@ -56,8 +56,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - Se puede filtrar el tablero por operador.
 - **Respuestas:**
   - Sí se registra quién hace cada cosa, no solo quién la cargó.
-- **Preguntas abiertas:**
-  - Las devoluciones que ya existen no tienen operador: ¿las marcamos como "sin dato"?
+  - Las devoluciones que ya existen quedan como "sin dato" en operador; no se les asigna nadie a mano. El historial arranca desde que esto se ponga en marcha.
 
 ### SGI-003 · Identificar la devolución por número de pedido, además de la guía
 
