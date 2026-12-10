@@ -5,6 +5,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 **Tipos:** `bug` (algo funciona mal) · `ux` (funciona, pero cuesta usarlo) · `func` (falta algo).
 **Prioridad:** P1 frena la operación · P2 la vuelve más lenta o propensa a errores · P3 mejora deseable.
 **Estado:** pendiente · en curso · hecho.
+**Origen:** si no se aclara, el ítem salió de la operación. «Capacitación» = lo encontró la sesión Capacitación SGI al recrear los procesos (capítulos A0–B4…).
 
 ## Resumen
 
@@ -20,7 +21,14 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | SGI-008 | Registro de bultos | bug | P1 | Al desvincular un bulto, su historial pierde el vínculo y la incidencia física | pendiente |
 | SGI-009 | Registro de bultos | bug | P2 | El historial muestra el vínculo automático como hecho por «Usuario eliminado» | pendiente |
 | SGI-010 | Registro de bultos | ux | P3 | El aviso de confirmación dice «Se ejecutó…» antes de confirmar | pendiente |
-| SGI-011 | Registro de bultos | ux | P3 | Errores del sistema que siguen apareciendo en inglés | pendiente |
+| SGI-011 | Todo el SGI | ux | P3 | Errores del sistema que siguen apareciendo en inglés | pendiente |
+| SGI-012 | Tareas (Bandeja) | bug | P2 | El número rojo de la Bandeja no cuenta las tareas Recibidas | pendiente |
+| SGI-013 | Tareas / Ayuda | bug | P2 | La Ayuda dice que «En proceso» de la sucursal pasa la incidencia a En progreso, y no pasa | pendiente |
+| SGI-014 | Tareas (permisos) | bug | P2 | La API deja que alguien del SGI inicie una tarea de sucursal | pendiente |
+| SGI-015 | Casos | ux | P3 | «Restituir stock» figura como obligatorio pero se puede omitir | pendiente |
+| SGI-016 | Incidencias (permisos) | ux | P3 | Error engañoso al tomar una incidencia de otro equipo | pendiente |
+| SGI-017 | Menú / permisos | ux | P3 | Todos ven «Sincronización» en el menú | pendiente |
+| SGI-018 | Primeros pasos | ux | P3 | La Visita guiada se recuerda por navegador, no por usuario | pendiente |
 
 ## Detalle
 
@@ -151,7 +159,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 
 ### SGI-007 · Una incidencia física registrada después de vincular el bulto no pasa el caso a «Con excepción»
 
-- **Área:** registro de bultos
+- **Área:** registro de bultos · **Origen:** Capacitación, B3 (Devoluciones)
 - **Qué pasa:** el resultado depende del orden en que Logística hace las cosas.
   - Si registra la incidencia física **antes** de vincular el bulto, el caso pasa a «Con excepción».
   - Si la registra **después**, solo queda como comentario y el caso sigue como si nada. La incidencia no se ve y nadie la atiende.
@@ -165,7 +173,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 
 ### SGI-008 · Al desvincular un bulto, su historial pierde el vínculo y la incidencia física
 
-- **Área:** registro de bultos
+- **Área:** registro de bultos · **Origen:** Capacitación, B3 (Devoluciones)
 - **Qué pasa:** cuando se desvincula un bulto, desaparecen de su historial el vínculo que tuvo y la incidencia física que se le registró.
 - **Por qué importa:** se pierde la trazabilidad, es decir, no se puede saber qué pasó con el bulto ni quién lo hizo. Va en contra de lo definido en SGI-002, donde el historial no se edita ni se borra.
 - **Qué se pide:** desvincular no borra nada; agrega un evento nuevo al historial.
@@ -176,7 +184,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 
 ### SGI-009 · El historial muestra el vínculo automático como hecho por «Usuario eliminado»
 
-- **Área:** registro de bultos
+- **Área:** registro de bultos · **Origen:** Capacitación, B3 (Devoluciones)
 - **Qué pasa:** cuando el sistema vincula un bulto solo, el historial dice que lo hizo «Usuario eliminado». Confunde: parece que lo hizo una persona que ya no existe.
 - **Qué se pide:** las acciones automáticas tienen que figurar como hechas por el sistema.
 - **Criterio de aceptación:**
@@ -186,7 +194,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 
 ### SGI-010 · El aviso de confirmación dice «Se ejecutó…» antes de confirmar
 
-- **Área:** registro de bultos
+- **Área:** registro de bultos · **Origen:** Capacitación, B3 (Devoluciones)
 - **Qué pasa:** el aviso que pide confirmar una acción dice «Se ejecutó…», como si ya estuviera hecha, cuando todavía no se confirmó.
 - **Qué se pide:** que el aviso pregunte antes y confirme después.
 - **Criterio de aceptación:**
@@ -196,11 +204,58 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 
 ### SGI-011 · Errores del sistema que siguen apareciendo en inglés
 
-- **Área:** registro de bultos (y el resto del SGI)
-- **Qué pasa:** algunos mensajes de error que devuelve el sistema siguen apareciendo en inglés. Ya pasó en B1 y B2.
+- **Origen:** Capacitación, A2, B1, B2 y B3
+- **Área:** todo el SGI (se vio en bultos, casos, tareas e incidencias)
+- **Qué pasa:** varios mensajes de error de la API siguen en inglés y la pantalla traduce solo algunos. Lo encontró la Capacitación SGI en cuatro capítulos: A2 (Incidencias), B1 (Tareas), B2 (Casos) y B3 (Devoluciones).
 - **Qué se pide:** todos los errores que ve el operador, en español y con texto que diga qué pasó y qué hacer.
 - **Criterio de aceptación:**
-  - Los errores conocidos del registro de bultos se muestran en español.
+  - Los errores de la API de incidencias, tareas, casos y devoluciones/bultos se muestran en español.
   - Si llega un error que no está traducido, se muestra un mensaje genérico en español (por ejemplo: «No se pudo completar la acción. Probá de nuevo o avisá a soporte.») y el original en inglés queda guardado en el registro técnico, no en pantalla.
-- **Preguntas abiertas:**
-  - ¿Qué son B1 y B2? ¿Ítems de otra lista o pantallas del SGI? Para dejar la referencia bien.
+
+### SGI-012 · El número rojo de la Bandeja no cuenta las tareas Recibidas
+
+- **Área:** tareas (Bandeja) · **Origen:** Capacitación, B1 (Tareas)
+- **Qué pasa:** cuando alguien responde una tarea y esta queda en Recibida, el contador rojo baja (en la prueba, de 9 a 8) aunque la tarea sigue abierta.
+- **Por qué importa:** el número subestima el trabajo pendiente y una tarea abierta puede quedar olvidada.
+- **Criterio de aceptación:** el contador cuenta todas las tareas abiertas que le tocan al usuario, incluidas las Recibidas. Baja solo cuando la tarea se completa o se rechaza.
+- **Pregunta abierta:** ¿el contador tiene que mostrar todo lo abierto, o solo lo que espera una acción de ese usuario? Según la respuesta, Recibida cuenta o no.
+
+### SGI-013 · La Ayuda dice que «En proceso» de la sucursal pasa la incidencia a En progreso, y no pasa
+
+- **Área:** tareas de sucursal / Ayuda del SGI · **Origen:** Capacitación, B1 (Tareas)
+- **Qué pasa:** según la Ayuda, cuando la sucursal toca «En proceso», la incidencia pasa a En progreso. En la prueba, la incidencia siguió en Abierto.
+- **Qué se pide:** decidir cuál es el comportamiento correcto y alinear las dos cosas: o el sistema pasa la incidencia a En progreso, o se corrige la Ayuda.
+- **Pregunta abierta:** ¿cuál de los dos es el correcto?
+
+### SGI-014 · La API deja que alguien del SGI inicie una tarea de sucursal
+
+- **Área:** tareas (permisos) · **Origen:** Capacitación, B1 (Tareas)
+- **Qué pasa:** la pantalla no le muestra ese botón a un usuario del SGI, pero la API lo acepta. En la prueba la tarea quedó En curso sin que la sucursal respondiera.
+- **Por qué importa:** el permiso solo está en la pantalla, no en el sistema. Una tarea puede figurar como tomada por la sucursal sin que la sucursal la haya tomado.
+- **Criterio de aceptación:** la API rechaza (con error en español) que alguien que no es de la sucursal inicie una tarea de sucursal. Revisar si otras acciones tienen el mismo hueco.
+
+### SGI-015 · «Restituir stock» figura como obligatorio pero se puede omitir
+
+- **Área:** casos · **Origen:** Capacitación, B2 (Casos)
+- **Qué pasa:** «Restituir stock» se muestra como paso obligatorio, pero se puede omitir. Los demás pasos obligatorios no se pueden omitir. La excepción tiene sentido cuando nada vuelve a stock, pero la pantalla no lo dice.
+- **Qué se pide:** que la pantalla refleje la regla real: obligatorio salvo que nada vuelva a stock, y al omitirlo se pide el motivo.
+- **Criterio de aceptación:** la etiqueta del paso explica la excepción, y omitirlo exige motivo y queda en el historial.
+
+### SGI-016 · Error engañoso al tomar una incidencia de otro equipo
+
+- **Área:** incidencias (permisos) · **Origen:** Capacitación, A2 (Incidencias)
+- **Qué pasa:** cuando alguien de otro equipo intenta tomar una incidencia, el error dice que le falta el rol de operador. La causa real es que no pertenece al equipo responsable.
+- **Criterio de aceptación:** el mensaje dice la causa real, por ejemplo: «Esta incidencia es del equipo Logística. Solo ese equipo puede tomarla.»
+
+### SGI-017 · Todos ven «Sincronización» en el menú
+
+- **Área:** menú / permisos · **Origen:** Capacitación, A3 (Primeros pasos)
+- **Qué pasa:** todos los usuarios ven «Sincronización» en el menú, aunque según la Ayuda sirve para cargar a mano el archivo de Encuentra.
+- **Qué se pide:** que la carga manual la vean solo quienes la usan. Si los demás necesitan saber si los datos están al día, mostrarles solo el estado de la última actualización.
+- **Pregunta abierta:** ¿quién tiene que poder cargar el archivo de Encuentra a mano?
+
+### SGI-018 · La Visita guiada se recuerda por navegador, no por usuario
+
+- **Área:** primeros pasos · **Origen:** Capacitación, A3 (Primeros pasos)
+- **Qué pasa:** si alguien cambia de PC o borra los datos del navegador, le vuelve a aparecer la Visita guiada.
+- **Qué se pide:** guardar que el usuario ya la vio en su cuenta, no en el navegador.
