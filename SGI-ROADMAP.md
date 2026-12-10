@@ -16,6 +16,11 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | SGI-004 | Integración Arrow | func | P2 | Sugerir los últimos pedidos del cliente a partir del email o el teléfono que manda Arrow | pendiente |
 | SGI-005 | Envíos y couriers | ux | P3 | Mesa de envíos: resumen por courier de paquetes en su poder sin entregar (segunda etapa) | pendiente |
 | SGI-006 | Envíos y couriers | func | P2 | Integrar el tracking de Hop al SGI | pendiente |
+| SGI-007 | Registro de bultos | bug | P1 | Una incidencia física registrada después de vincular el bulto no pasa el caso a «Con excepción» | pendiente |
+| SGI-008 | Registro de bultos | bug | P1 | Al desvincular un bulto, su historial pierde el vínculo y la incidencia física | pendiente |
+| SGI-009 | Registro de bultos | bug | P2 | El historial muestra el vínculo automático como hecho por «Usuario eliminado» | pendiente |
+| SGI-010 | Registro de bultos | ux | P3 | El aviso de confirmación dice «Se ejecutó…» antes de confirmar | pendiente |
+| SGI-011 | Registro de bultos | ux | P3 | Errores del sistema que siguen apareciendo en inglés | pendiente |
 
 ## Detalle
 
@@ -143,3 +148,59 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **Preguntas abiertas:**
   - ¿Hop tiene API o webhook de tracking? ¿Quién consigue el acceso y la documentación?
   - ¿Con qué número se identifica un envío en Hop (guía propia, número de pedido)?
+
+### SGI-007 · Una incidencia física registrada después de vincular el bulto no pasa el caso a «Con excepción»
+
+- **Área:** registro de bultos
+- **Qué pasa:** el resultado depende del orden en que Logística hace las cosas.
+  - Si registra la incidencia física **antes** de vincular el bulto, el caso pasa a «Con excepción».
+  - Si la registra **después**, solo queda como comentario y el caso sigue como si nada. La incidencia no se ve y nadie la atiende.
+- **Por qué es P1:** en la operación real el orden no siempre se respeta. La guía enseña a hacerlo antes, pero eso no alcanza para evitar el error.
+- **Qué se pide:** que una incidencia física lleve el caso a «Con excepción» siempre, sin importar si se registra antes o después de vincular el bulto.
+- **Criterio de aceptación:**
+  - Registrar la incidencia física después de vincular el bulto pasa el caso a «Con excepción», igual que si se hace antes.
+  - La incidencia queda registrada como incidencia, no solo como comentario.
+  - Revisar los casos que ya quedaron con la incidencia como simple comentario y corregirlos o listarlos para revisión.
+  - La guía deja de depender del orden; se puede simplificar ese paso.
+
+### SGI-008 · Al desvincular un bulto, su historial pierde el vínculo y la incidencia física
+
+- **Área:** registro de bultos
+- **Qué pasa:** cuando se desvincula un bulto, desaparecen de su historial el vínculo que tuvo y la incidencia física que se le registró.
+- **Por qué importa:** se pierde la trazabilidad, es decir, no se puede saber qué pasó con el bulto ni quién lo hizo. Va en contra de lo definido en SGI-002, donde el historial no se edita ni se borra.
+- **Qué se pide:** desvincular no borra nada; agrega un evento nuevo al historial.
+- **Criterio de aceptación:**
+  - Después de desvincular, el historial del bulto sigue mostrando el vínculo anterior (con quién y cuándo) y la incidencia física.
+  - La desvinculación queda como un evento más, con usuario, fecha y hora.
+- **Nota:** mismo historial de eventos que SGI-002 y SGI-005.
+
+### SGI-009 · El historial muestra el vínculo automático como hecho por «Usuario eliminado»
+
+- **Área:** registro de bultos
+- **Qué pasa:** cuando el sistema vincula un bulto solo, el historial dice que lo hizo «Usuario eliminado». Confunde: parece que lo hizo una persona que ya no existe.
+- **Qué se pide:** las acciones automáticas tienen que figurar como hechas por el sistema.
+- **Criterio de aceptación:**
+  - El vínculo automático aparece como «Sistema» (o «Automático»), con fecha y hora.
+  - «Usuario eliminado» aparece solo cuando de verdad lo hizo un usuario que después se dio de baja.
+  - Revisar otras acciones automáticas que puedan tener el mismo problema.
+
+### SGI-010 · El aviso de confirmación dice «Se ejecutó…» antes de confirmar
+
+- **Área:** registro de bultos
+- **Qué pasa:** el aviso que pide confirmar una acción dice «Se ejecutó…», como si ya estuviera hecha, cuando todavía no se confirmó.
+- **Qué se pide:** que el aviso pregunte antes y confirme después.
+- **Criterio de aceptación:**
+  - Antes de confirmar, el aviso pregunta en futuro, por ejemplo: «¿Desvincular el bulto X del caso Y?», con los botones «Desvincular» y «Cancelar».
+  - Solo después de confirmar aparece «Se desvinculó el bulto X».
+  - Revisar los demás avisos de confirmación del SGI que puedan tener el mismo texto.
+
+### SGI-011 · Errores del sistema que siguen apareciendo en inglés
+
+- **Área:** registro de bultos (y el resto del SGI)
+- **Qué pasa:** algunos mensajes de error que devuelve el sistema siguen apareciendo en inglés. Ya pasó en B1 y B2.
+- **Qué se pide:** todos los errores que ve el operador, en español y con texto que diga qué pasó y qué hacer.
+- **Criterio de aceptación:**
+  - Los errores conocidos del registro de bultos se muestran en español.
+  - Si llega un error que no está traducido, se muestra un mensaje genérico en español (por ejemplo: «No se pudo completar la acción. Probá de nuevo o avisá a soporte.») y el original en inglés queda guardado en el registro técnico, no en pantalla.
+- **Preguntas abiertas:**
+  - ¿Qué son B1 y B2? ¿Ítems de otra lista o pantallas del SGI? Para dejar la referencia bien.
