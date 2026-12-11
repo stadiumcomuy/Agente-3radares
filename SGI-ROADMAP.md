@@ -5,6 +5,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 **Tipos:** `bug` (algo funciona mal) · `ux` (funciona, pero cuesta usarlo) · `func` (falta algo).
 **Prioridad:** P1 frena la operación · P2 la vuelve más lenta o propensa a errores · P3 mejora deseable.
 **Estado:** pendiente · en curso · hecho.
+**Revisión de la Capacitación:** última revisión el 11/12, con C1 «Sucursales» en curso (A0 a B5 ya revisados).
 **Origen:** si no se aclara, el ítem salió de la operación. «Capacitación» = lo encontró la sesión Capacitación SGI al recrear los procesos (capítulos A0–B4…).
 
 ## Resumen
@@ -29,6 +30,11 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | SGI-016 | Incidencias (permisos) | ux | P3 | Error engañoso al tomar una incidencia de otro equipo | pendiente |
 | SGI-017 | Menú / permisos | ux | P3 | Todos ven «Sincronización» en el menú | pendiente |
 | SGI-018 | Primeros pasos | ux | P3 | La Visita guiada se recuerda por navegador, no por usuario | pendiente |
+| SGI-019 | Comunicados a sucursales | func | P2 | «Todas las sucursales» llega solo a las que tienen el widget instalado | pendiente |
+| SGI-020 | Sucursales (datos) | bug | P2 | Lista de sucursales con nombres repetidos y errores de tipeo | pendiente |
+| SGI-021 | Medición (calendarios) | bug | P1 | Calendarios sin horario ni feriados: los relojes de SLA se calculan mal | pendiente |
+| SGI-022 | Medición | ux | P3 | El SRE se llama distinto en pantalla y en la documentación | pendiente |
+| SGI-023 | Reportes (permisos) | ux | P3 | Todo el equipo central ve la actividad de cada persona en Reportes | pendiente (decisión) |
 
 ## Detalle
 
@@ -259,3 +265,45 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **Área:** primeros pasos · **Origen:** Capacitación, A3 (Primeros pasos)
 - **Qué pasa:** si alguien cambia de PC o borra los datos del navegador, le vuelve a aparecer la Visita guiada.
 - **Qué se pide:** guardar que el usuario ya la vio en su cuenta, no en el navegador.
+
+### SGI-019 · «Todas las sucursales» llega solo a las que tienen el widget instalado
+
+- **Área:** comunicados a sucursales · **Origen:** Capacitación, B4 (Mensajes y comunicados)
+- **Qué pasa:** un comunicado a «Todas las sucursales» les llega solo a las sucursales que tienen el widget instalado. Las otras no se enteran, y quien lo manda no se da cuenta.
+- **Qué se pide:**
+  - Confirmar que en producción todas las sucursales tienen el widget.
+  - Al mandar a «Todas», avisar a cuántas les va a llegar y cuáles no tienen widget («Llega a 28 de 30; faltan: …»).
+- **Criterio de aceptación:** el envío muestra a cuántas sucursales llegó, y el «Leído por X de Y» cuenta sobre el total real de sucursales.
+
+### SGI-020 · Lista de sucursales con nombres repetidos y errores de tipeo
+
+- **Área:** sucursales (datos maestros) · **Origen:** Capacitación, B4
+- **Qué pasa:** hay nombres repetidos («Montevideo - Centro», «Paso Molino», «Unión») y errores de tipeo («Shoppint Tres Cruces», «Shopping Termina»).
+- **Qué se pide:** corregir los nombres y unificar los repetidos, revisando antes qué tareas, comunicados y widgets cuelgan de cada uno para no perder nada.
+- **Pregunta abierta:** los repetidos ¿son la misma sucursal cargada dos veces, o sucursales distintas con el mismo nombre (por ejemplo, un local y su depósito)?
+
+### SGI-021 · Calendarios sin horario ni feriados: los relojes de SLA se calculan mal
+
+- **Área:** medición (calendarios y relojes SRI/SRE) · **Origen:** Capacitación, B5 (Cómo nos medimos)
+- **Qué pasa:**
+  - En el ambiente de práctica, el calendario de la celda de incidencias no tiene horario cargado. Por eso el SRI muestra a la vez «Consumido: 0m / 30m» y «Vencido hace 3 h».
+  - Ningún calendario tiene feriados cargados, por ejemplo el 25 de diciembre.
+- **Por qué es P1:** si en producción pasa lo mismo, los relojes cuentan horas que no son laborables y las métricas salen mal. El 25/12 y el 1/1 están cerca.
+- **Qué se pide:**
+  - Confirmar que en producción cada calendario tiene su horario.
+  - Cargar los feriados de Uruguay en todos los calendarios, antes del 25/12.
+  - Si un calendario no tiene horario, la pantalla no tiene que mostrar datos contradictorios: que avise «calendario sin horario».
+
+### SGI-022 · El SRE se llama distinto en pantalla y en la documentación
+
+- **Área:** medición · **Origen:** Capacitación, B5
+- **Qué pasa:** en pantalla dice «Respuesta Escalada» y en la documentación «Resolución Efectiva».
+- **Qué se pide:** elegir un nombre y usarlo en los dos lados.
+- **Pregunta abierta:** ¿cuál es el nombre correcto?
+
+### SGI-023 · Todo el equipo central ve la actividad de cada persona en Reportes
+
+- **Área:** reportes (permisos) · **Origen:** Capacitación, B5
+- **Qué pasa:** todo el equipo central ve todos los indicadores, incluida la actividad de cada persona.
+- **Es una decisión, no un error:** si está bien así, se cierra. Si no, se limita la actividad por persona a supervisores y Gerencia.
+- **Pregunta abierta:** ¿quién tiene que ver la actividad de cada persona?
