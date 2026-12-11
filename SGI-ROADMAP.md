@@ -5,7 +5,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 **Tipos:** `bug` (algo funciona mal) · `ux` (funciona, pero cuesta usarlo) · `func` (falta algo).
 **Prioridad:** P1 frena la operación · P2 la vuelve más lenta o propensa a errores · P3 mejora deseable.
 **Estado:** pendiente · en curso · hecho.
-**Revisión de la Capacitación:** última revisión el 11/12 a las 13:23 UTC: revisados A0 a C3 (C2 en tres módulos: C2a, C2b y C2c); falta C4 «Atención al Cliente, primera línea», que todavía no arrancó.
+**Revisión de la Capacitación:** última revisión el 11/12 a las 19:23 UTC: revisados A0 a C5 (C2 en tres módulos: C2a, C2b y C2c); falta C6 «Courier / Flex», que todavía no arrancó.
 **Origen:** si no se aclara, el ítem salió de la operación. «Capacitación» = lo encontró la sesión Capacitación SGI al recrear los procesos (capítulos A0–B4…).
 
 ## Resumen
@@ -45,6 +45,14 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | SGI-031 | Ambiente de práctica | bug | P3 | El panel de cobertura consulta el stock real de Encuentra desde el ambiente de práctica | pendiente |
 | SGI-032 | Casos (CX) | bug | P2 | «Casos esperando» quedó inutilizable: no hay forma de dejar un caso esperando hasta una fecha | pendiente |
 | SGI-033 | Casos (CX) | bug | P2 | El cierre con «Espera» dice que resuelve la incidencia, pero vuelve a Logística | pendiente (decisión) |
+| SGI-034 | Atención al Cliente / Arrow | bug | P2 | Un caso abierto desde la pestaña de Arrow le llega a CX como «Logística lo pasó a CX» | pendiente |
+| SGI-035 | Casos (CX) | bug | P2 | Si el pedido ya pasó por CX, la tarjeta muestra la nota vieja y no la del nuevo escalamiento | pendiente |
+| SGI-036 | Atención al Cliente | ux | P2 | «Quitar de la mesa» borra el seguimiento sin confirmar ni dejar deshacer | pendiente |
+| SGI-037 | Atención al Cliente | ux | P3 | «Abrir caso y pasar a CX» no confirma que se creó el caso | pendiente |
+| SGI-038 | Textos | ux | P3 | Textos en «usted» o en tercera persona en lugar de voseo, y código de alerta repetido en la tarjeta | pendiente |
+| SGI-039 | Incidencias (Stock) | bug | P2 | Al pasar una incidencia a Stock sigue «Asignada a Bernardo» | pendiente |
+| SGI-040 | Stock y catálogo | func | P3 | Ninguna regla le abre incidencias a Stock: su mesa está casi siempre vacía | pendiente (decisión) |
+| SGI-041 | Seguridad (web) | bug | P1 | La versión instalada de Next.js tiene una vulnerabilidad de seguridad conocida | pendiente (verificar) |
 
 ## Detalle
 
@@ -287,8 +295,8 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 
 ### SGI-020 · Lista de sucursales con nombres repetidos y errores de tipeo
 
-- **Área:** sucursales (datos maestros) · **Origen:** Capacitación, B4
-- **Qué pasa:** hay nombres repetidos («Montevideo - Centro», «Paso Molino», «Unión») y errores de tipeo («Shoppint Tres Cruces», «Shopping Termina»).
+- **Área:** sucursales (datos maestros) · **Origen:** Capacitación, B4 y C4
+- **Qué pasa:** hay nombres repetidos («Montevideo - Centro», «Paso Molino», «Unión») y errores de tipeo («Shoppint Tres Cruces», «Shopping Termina»). Se ve en los comunicados y también en la lista de «Nuevo caso» de Atención al Cliente.
 - **Qué se pide:** corregir los nombres y unificar los repetidos, revisando antes qué tareas, comunicados y widgets cuelgan de cada uno para no perder nada.
 - **Pregunta abierta:** los repetidos ¿son la misma sucursal cargada dos veces, o sucursales distintas con el mismo nombre (por ejemplo, un local y su depósito)?
 
@@ -339,12 +347,15 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 
 ### SGI-027 · Textos de pantalla y fichas de rol desactualizados
 
-- **Área:** textos de pantalla y documentación · **Origen:** Capacitación, C2 (Logística) y C3 (CX)
+- **Área:** textos de pantalla y documentación · **Origen:** Capacitación, C2 (Logística), C3 (CX), C4 (Atención al Cliente) y C5 (Stock)
 - **Qué pasa:**
   - El panel «Cobertura del depósito 0» dice que se pida la cancelación con «Sin stock — solicitar cancelación a CX». Ese botón ya no existe; el camino real es «Consultar al cliente». El texto está en `monitor-web/src/lib/constants/deposito-0-coverage.ts`.
   - El caso de Mercado Libre dice «Pendiente de la elección del cliente», pero ese proceso no tiene ese paso.
   - La Mesa CX ofrece «Filtrar por decisión del cliente» con estados que ya no se pueden elegir desde la pantalla (ver SGI-032).
   - Las fichas de rol `docs/roles/Bernardo.md` y `docs/roles/Rosa.md` están desactualizadas. La de Bernardo menciona «IE-01, IE-02, IE-05» y el pase a Atención al Cliente.
+  - (C4) `docs/roles/AtencionCliente.md` y `docs/roles/README.md` dicen que Atención al Cliente es de solo consulta; en el sistema es operador. Además, AtencionCliente.md lista IE-10/11/12 como propias, dice que la nota del escalamiento no tiene campos (hoy tiene dos obligatorios) y no menciona seguimientos, Clasificar pedido, Consulta sin pedido, Casos generales ni la pestaña de Arrow. El docstring de `scripts/seed_qa_users.py:23` dice que el usuario de ATC se maneja afuera.
+  - (C5) `docs/roles/Estefania.md` lista las IE-06 como propias y arma el día alrededor de ellas, y `soporte/_data/roles.ts` declara a Stock dueño de IE (`ieOwners: ['STOCK']`). Hoy ninguna IE es de Stock (ver SGI-040). La Ayuda del sistema dice lo mismo.
+  - (C5) La descripción de la mesa de Stock, «Gestión de errores de publicación e inventario», promete más de lo que hoy hace.
 - **Criterio de aceptación:** cada texto nombra botones y pasos que existen, y las fichas de rol describen el flujo actual.
 
 ### SGI-028 · «Requiere acción» solo muestra severidad Crítica o Alta
@@ -388,3 +399,62 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **Qué pasa:** al comunicar un cierre con «Espera», el sistema dice que resuelve la incidencia. En realidad la incidencia vuelve a Logística como «Esperando externo». Después aparece un botón verde «Cerrar caso» que invita a cerrarla igual. La guía del curso dice que no se use mientras el cliente espera.
 - **Qué se pide:** que el texto diga lo que pasa («La incidencia vuelve a Logística en espera»), y que «Cerrar caso» no se ofrezca, o pida confirmación, mientras el cliente espera.
 - **Pregunta abierta:** confirmar el proceso con quien lo define. Mientras el cliente espera, ¿el caso tiene que seguir abierto?
+
+### SGI-034 · Un caso abierto desde la pestaña de Arrow le llega a CX como «Logística lo pasó a CX»
+
+- **Área:** Atención al Cliente / pestaña de Arrow · **Origen:** Capacitación, C4 (Atención al Cliente, primera línea)
+- **Qué pasa:** si Atención al Cliente abre un caso desde la pestaña de Arrow, la tarjeta de CX dice «Logística lo pasó a CX». La nota llega bien. Con «Escalar a CX» la tarjeta sí dice bien «Nivel 1 (ATC) lo escaló a CX».
+- **Por qué importa:** CX le pregunta a quien no corresponde, y la responsabilidad queda mal registrada (ver SGI-002).
+- **Criterio de aceptación:** un caso abierto desde Arrow figura como abierto por Atención al Cliente, con el usuario que lo abrió.
+
+### SGI-035 · Si el pedido ya pasó por CX, la tarjeta muestra la nota vieja
+
+- **Área:** casos (Mesa CX) · **Origen:** Capacitación, C4
+- **Qué pasa:** cuando un pedido que ya había pasado por CX se vuelve a escalar, la tarjeta de CX muestra la nota del escalamiento anterior, no la nueva. La nota nueva sí está en la incidencia, pero no en la tarjeta.
+- **Criterio de aceptación:** la tarjeta muestra siempre la nota del último escalamiento. Si hay anteriores, se indica, por ejemplo «2.º escalamiento».
+
+### SGI-036 · «Quitar de la mesa» borra el seguimiento sin confirmar ni dejar deshacer
+
+- **Área:** Atención al Cliente (Mesa ATC) · **Origen:** Capacitación, C4
+- **Qué pasa:** «Quitar de la mesa (sin resolución)» actúa en el acto. Un clic de más borra el seguimiento.
+- **Criterio de aceptación:** pide confirmación o deja deshacer durante unos segundos («Seguimiento quitado · Deshacer»). La acción queda en el historial.
+
+### SGI-037 · «Abrir caso y pasar a CX» no confirma que se creó el caso
+
+- **Área:** Atención al Cliente · **Origen:** Capacitación, C4
+- **Qué pasa:** después de «Abrir caso y pasar a CX» no aparece un mensaje de éxito. El formulario pasa a decir «Este pedido ya tiene un caso abierto», y a veces el caso nuevo aparece en «Casos de esta conversación» recién al recargar.
+- **Criterio de aceptación:** aparece «Caso #N abierto y pasado a CX» y el caso se ve en la lista sin recargar.
+
+### SGI-038 · Textos sin voseo y código de alerta repetido
+
+- **Área:** textos de pantalla · **Origen:** Capacitación, C4 y C5
+- **Qué pasa:**
+  - «Marcar la consulta como resuelta» dice «elija «Quitar de la mesa»» (usted).
+  - El diálogo «Asignar responsable» dice «Asigna un grupo…» (tercera persona).
+  - La marca de la tarjeta repite el código: «IE-02A2 · IE-02A2: Sin depósito asignable».
+- **Qué se pide:** voseo en todos los textos («elegí», «asigná») y el código una sola vez. Conviene revisar todo el sistema buscando «usted», «elija», «seleccione», «asigne».
+
+### SGI-039 · Al pasar una incidencia a Stock sigue «Asignada a Bernardo»
+
+- **Área:** incidencias (cambio de grupo) · **Origen:** Capacitación, C5 (Stock y catálogo)
+- **Qué pasa:** cuando Logística pasa una incidencia a Stock, cambia el grupo pero no se limpia la persona asignada. Estefanía ve en su grupo una incidencia asignada a alguien de Logística.
+- **Criterio de aceptación:** al cambiar de grupo, la incidencia queda sin asignar (o asignada a alguien del grupo nuevo) y el cambio queda en el historial. Revisar si pasa lo mismo al pasar entre otros grupos.
+
+### SGI-040 · Ninguna regla le abre incidencias a Stock
+
+- **Área:** Stock y catálogo · **Origen:** Capacitación, C5
+- **Qué pasa:**
+  - Hoy el sistema no le abre ninguna incidencia a Stock. Las faltas de stock son de Logística.
+  - Los errores de catálogo siguen apagados porque todavía no llega la señal del catálogo.
+  - A Estefanía solo le llega lo que otro grupo le pasa a mano, así que su mesa está vacía casi siempre y el indicador «Falta stock» queda en 0.
+- **Es una decisión:** definir qué tiene que hacer Stock en el SGI.
+- **Preguntas abiertas:**
+  - ¿Alguna incidencia tiene que ser de Stock desde que se abre? Por ejemplo, las IE-06 o las de catálogo cuando llegue la señal.
+  - ¿Cuándo llega la señal del catálogo?
+  - Mientras tanto, ¿la mesa de Stock tiene sentido o conviene que Estefanía trabaje desde otra?
+
+### SGI-041 · La versión instalada de Next.js tiene una vulnerabilidad de seguridad conocida
+
+- **Área:** seguridad (aplicación web) · **Origen:** Capacitación, C4. Al levantar la web, Next.js avisó la vulnerabilidad. La capacitación no tocó nada.
+- **Por qué es P1:** si la versión de producción es la misma, la web expuesta tiene un problema de seguridad conocido.
+- **Qué se pide:** ver qué versión corre en producción, qué vulnerabilidad es y si nos afecta. Si nos afecta, actualizar Next.js a una versión corregida y volver a probar.
