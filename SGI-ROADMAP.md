@@ -5,7 +5,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 **Tipos:** `bug` (algo funciona mal) · `ux` (funciona, pero cuesta usarlo) · `func` (falta algo).
 **Prioridad:** P1 frena la operación · P2 la vuelve más lenta o propensa a errores · P3 mejora deseable.
 **Estado:** pendiente · en curso · hecho.
-**Revisión de la Capacitación:** última revisión el 11/12 a las 19:23 UTC: revisados A0 a C5 (C2 en tres módulos: C2a, C2b y C2c); falta C6 «Courier / Flex», que todavía no arrancó.
+**Revisión de la Capacitación:** última revisión el 11/12 a las 22:23 UTC: revisados A0 a C6 (C2 en tres módulos: C2a, C2b y C2c); falta C7 «Responsable técnico», que todavía no arrancó.
 **Origen:** si no se aclara, el ítem salió de la operación. «Capacitación» = lo encontró la sesión Capacitación SGI al recrear los procesos (capítulos A0–B4…).
 
 ## Resumen
@@ -53,6 +53,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | SGI-039 | Incidencias (Stock) | bug | P2 | Al pasar una incidencia a Stock sigue «Asignada a Bernardo» | pendiente |
 | SGI-040 | Stock y catálogo | func | P3 | Ninguna regla le abre incidencias a Stock: su mesa está casi siempre vacía | pendiente (decisión) |
 | SGI-041 | Seguridad (web) | bug | P1 | La versión instalada de Next.js tiene una vulnerabilidad de seguridad conocida | pendiente (verificar) |
+| SGI-042 | Coordinación courier | ux | P2 | La columna «Último aviso» muestra lo último que informó el courier, no el último reclamo de Will | pendiente |
 
 ## Detalle
 
@@ -155,6 +156,11 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - Cada número abre la lista filtrada de los pedidos que cuenta.
   - Los vencidos se destacan.
 - **Cuándo:** segunda etapa, cuando los levantes ya estén sistematizados en el SGI.
+- **Lo que confirmó la Capacitación (C6 «Courier / Flex»):**
+  - La «bandeja» donde trabaja Will en el SGI se llama **Coordinación courier**: ahí están los lotes de levantes y los contactos de cada courier.
+  - La **Mesa Courier / Flex** está casi siempre vacía porque sus números filtran incidencias del grupo Courier, y ninguna regla le asigna incidencias: las de courier son de Logística y de CX. Coincide con el diagnóstico de este ítem: es la mesa que hay que transformar en el resumen por courier.
+  - En el ambiente de práctica ningún courier tiene integración y no hay horas límite configuradas. Situaciones como «Vencido sin levantar», «Intento fallido», «Encuentra no lo registró» o «Levantado» no se pudieron ver. Antes de implementar, confirmar en producción qué couriers están integrados (ver SGI-027).
+  - Relacionado: SGI-042 («Último aviso» debería mostrar el último reclamo de Will, que es lo que registra este ítem).
 - **Nota:** el registro de reclamos sigue la misma idea que el historial de SGI-002 (quién hizo qué y cuándo, sin poder borrarlo). Conviene que los dos usen el mismo registro de eventos.
 - **Respuestas:**
   - Couriers con tracking en el SGI hoy, cada uno con su propia tarjeta:
@@ -296,7 +302,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 ### SGI-020 · Lista de sucursales con nombres repetidos y errores de tipeo
 
 - **Área:** sucursales (datos maestros) · **Origen:** Capacitación, B4 y C4
-- **Qué pasa:** hay nombres repetidos («Montevideo - Centro», «Paso Molino», «Unión») y errores de tipeo («Shoppint Tres Cruces», «Shopping Termina»). Se ve en los comunicados y también en la lista de «Nuevo caso» de Atención al Cliente.
+- **Qué pasa:** hay nombres repetidos («Montevideo - Centro», «Paso Molino», «Unión») y errores de tipeo («Shoppint Tres Cruces», «Shopping Termina»). Se ve en los comunicados, en la lista de «Nuevo caso» de Atención al Cliente y en Coordinación courier (C6).
 - **Qué se pide:** corregir los nombres y unificar los repetidos, revisando antes qué tareas, comunicados y widgets cuelgan de cada uno para no perder nada.
 - **Pregunta abierta:** los repetidos ¿son la misma sucursal cargada dos veces, o sucursales distintas con el mismo nombre (por ejemplo, un local y su depósito)?
 
@@ -347,7 +353,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 
 ### SGI-027 · Textos de pantalla y fichas de rol desactualizados
 
-- **Área:** textos de pantalla y documentación · **Origen:** Capacitación, C2 (Logística), C3 (CX), C4 (Atención al Cliente) y C5 (Stock)
+- **Área:** textos de pantalla y documentación · **Origen:** Capacitación, C2 (Logística), C3 (CX), C4 (Atención al Cliente), C5 (Stock) y C6 (Courier / Flex)
 - **Qué pasa:**
   - El panel «Cobertura del depósito 0» dice que se pida la cancelación con «Sin stock — solicitar cancelación a CX». Ese botón ya no existe; el camino real es «Consultar al cliente». El texto está en `monitor-web/src/lib/constants/deposito-0-coverage.ts`.
   - El caso de Mercado Libre dice «Pendiente de la elección del cliente», pero ese proceso no tiene ese paso.
@@ -356,6 +362,11 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - (C4) `docs/roles/AtencionCliente.md` y `docs/roles/README.md` dicen que Atención al Cliente es de solo consulta; en el sistema es operador. Además, AtencionCliente.md lista IE-10/11/12 como propias, dice que la nota del escalamiento no tiene campos (hoy tiene dos obligatorios) y no menciona seguimientos, Clasificar pedido, Consulta sin pedido, Casos generales ni la pestaña de Arrow. El docstring de `scripts/seed_qa_users.py:23` dice que el usuario de ATC se maneja afuera.
   - (C5) `docs/roles/Estefania.md` lista las IE-06 como propias y arma el día alrededor de ellas, y `soporte/_data/roles.ts` declara a Stock dueño de IE (`ieOwners: ['STOCK']`). Hoy ninguna IE es de Stock (ver SGI-040). La Ayuda del sistema dice lo mismo.
   - (C5) La descripción de la mesa de Stock, «Gestión de errores de publicación e inventario», promete más de lo que hoy hace.
+  - (C6) La Ayuda se contradice sobre couriers:
+    - `soporte/_data/formacion.ts` dice que UES, DAC, Flex y PedidosYa están «en modo activo». En práctica figuran «sin integración». Hay que confirmar cómo están en producción.
+    - `pantallas.ts` dice que los números de la Mesa Courier quedan en cero «mientras las IE de courier estén apagadas». La causa real es que esas incidencias son de Logística y CX.
+    - `procesos.ts` manda a buscar las «Brechas courier» en la Mesa Courier, pero ese cuadro solo está en la Mesa Logística.
+  - (C6) `docs/roles/Will.md` está desactualizado. Dice que IE-05 es de Will y que está apagada. También dice que la configuración es de solo lectura, cuando los contactos se editan. No menciona Coordinación courier, los lotes ni los contactos.
 - **Criterio de aceptación:** cada texto nombra botones y pasos que existen, y las fichas de rol describen el flujo actual.
 
 ### SGI-028 · «Requiere acción» solo muestra severidad Crítica o Alta
@@ -458,3 +469,12 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **Área:** seguridad (aplicación web) · **Origen:** Capacitación, C4. Al levantar la web, Next.js avisó la vulnerabilidad. La capacitación no tocó nada.
 - **Por qué es P1:** si la versión de producción es la misma, la web expuesta tiene un problema de seguridad conocido.
 - **Qué se pide:** ver qué versión corre en producción, qué vulnerabilidad es y si nos afecta. Si nos afecta, actualizar Next.js a una versión corregida y volver a probar.
+
+### SGI-042 · La columna «Último aviso» no muestra el último reclamo de Will
+
+- **Área:** Coordinación courier · **Origen:** Capacitación, C6 (Courier / Flex)
+- **Qué pasa:** la columna «Último aviso» muestra lo último que informó el courier (por ejemplo «Sin datos del courier»). Cuando Will manda un lote, la columna no cambia. Por el nombre, cualquiera entiende que es el último aviso de Will.
+- **Qué se pide:** separar las dos cosas en dos columnas, con nombres claros:
+  - «Último dato del courier»: lo que informó el courier y cuándo.
+  - «Último reclamo»: cuándo reclamó Will. Sale del registro de reclamos de SGI-005.
+- **Criterio de aceptación:** al mandar un lote o copiar un resumen, «Último reclamo» se actualiza con la fecha.
