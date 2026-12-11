@@ -5,7 +5,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 **Tipos:** `bug` (algo funciona mal) · `ux` (funciona, pero cuesta usarlo) · `func` (falta algo).
 **Prioridad:** P1 frena la operación · P2 la vuelve más lenta o propensa a errores · P3 mejora deseable.
 **Estado:** pendiente · en curso · hecho.
-**Revisión de la Capacitación:** última revisión el 11/12, con C1 «Sucursales» en curso (A0 a B5 ya revisados).
+**Revisión de la Capacitación:** última revisión el 11/12 a las 13:23 UTC: revisados A0 a C3 (C2 en tres módulos: C2a, C2b y C2c); falta C4 «Atención al Cliente, primera línea», que todavía no arrancó.
 **Origen:** si no se aclara, el ítem salió de la operación. «Capacitación» = lo encontró la sesión Capacitación SGI al recrear los procesos (capítulos A0–B4…).
 
 ## Resumen
@@ -35,6 +35,16 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | SGI-021 | Medición (calendarios) | bug | P1 | Calendarios sin horario ni feriados: los relojes de SLA se calculan mal | pendiente |
 | SGI-022 | Medición | ux | P3 | El SRE se llama distinto en pantalla y en la documentación | pendiente |
 | SGI-023 | Reportes (permisos) | ux | P3 | Todo el equipo central ve la actividad de cada persona en Reportes | pendiente (decisión) |
+| SGI-024 | Widget de sucursal | bug | P2 | Aviso falso de «Sin conexión» mientras se espera la aprobación del dispositivo | pendiente |
+| SGI-025 | Widget de sucursal | bug | P2 | «No puedo» rechaza la tarea sin pedir motivo | pendiente |
+| SGI-026 | Widget de sucursal | func | P3 | Altas de dispositivo aprobadas que nunca se conectaron quedan vivas | pendiente |
+| SGI-027 | Textos y documentación | bug | P2 | Textos de pantalla y fichas de rol desactualizados (botón que no existe, paso que no existe) | pendiente |
+| SGI-028 | Mesa de Logística | bug | P2 | «Requiere acción» solo muestra severidad Crítica o Alta: las de severidad Media no aparecen en ninguna columna | pendiente |
+| SGI-029 | Mesa de Logística | ux | P3 | Acciones de las tarjetas: «Resolver» igual a «Ver», «En riesgo» sin acciones, sin botón para el courier | pendiente |
+| SGI-030 | Mesa de Logística | ux | P3 | El número «Depósito 0» también cuenta los rechazos de Encuentra (IE-02A1) | pendiente (decisión) |
+| SGI-031 | Ambiente de práctica | bug | P3 | El panel de cobertura consulta el stock real de Encuentra desde el ambiente de práctica | pendiente |
+| SGI-032 | Casos (CX) | bug | P2 | «Casos esperando» quedó inutilizable: no hay forma de dejar un caso esperando hasta una fecha | pendiente |
+| SGI-033 | Casos (CX) | bug | P2 | El cierre con «Espera» dice que resuelve la incidencia, pero vuelve a Logística | pendiente (decisión) |
 
 ## Detalle
 
@@ -307,3 +317,74 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **Qué pasa:** todo el equipo central ve todos los indicadores, incluida la actividad de cada persona.
 - **Es una decisión, no un error:** si está bien así, se cierra. Si no, se limita la actividad por persona a supervisores y Gerencia.
 - **Pregunta abierta:** ¿quién tiene que ver la actividad de cada persona?
+
+### SGI-024 · Aviso falso de «Sin conexión» mientras se espera la aprobación del dispositivo
+
+- **Área:** widget de sucursal · **Origen:** Capacitación, C1 (Sucursales)
+- **Qué pasa:** mientras la solicitud de alta del dispositivo está pendiente, el widget muestra «Sin conexión» aunque la red funciona. La aprobación igual funciona después, pero la sucursal cree que algo anda mal.
+- **Causa técnica (encontrada en la capacitación):** mientras la solicitud está pendiente, el sistema responde `token: null`. El widget espera texto o nada (`z.string().optional()` en `sgi-widget/src/lib/schemas.ts`), no `null`, y toma la respuesta como error. Se arregla aceptando `null` (`.nullable()`).
+- **Criterio de aceptación:** mientras se espera la aprobación, el widget dice «Esperando aprobación», no «Sin conexión».
+
+### SGI-025 · «No puedo» rechaza la tarea sin pedir motivo
+
+- **Área:** widget de sucursal · **Origen:** Capacitación, C1
+- **Qué pasa:** cuando la sucursal toca «No puedo», la tarea queda Rechazada sin explicación, aunque el propio sistema indica «Rechazala con un motivo».
+- **Criterio de aceptación:** «No puedo» exige elegir o escribir un motivo antes de rechazar. El motivo queda en la tarea y lo ve quien la pidió.
+
+### SGI-026 · Altas de dispositivo aprobadas que nunca se conectaron quedan vivas
+
+- **Área:** widget de sucursal (administración de dispositivos) · **Origen:** Capacitación, C1
+- **Qué pasa:** si se aprueba un alta y el widget no llega a conectarse (el token se entrega una sola vez), el dispositivo queda «Nunca usado» y sigue aprobado.
+- **Qué se pide:** que Soporte vea estas altas y las pueda revocar. Por ejemplo, avisar de las altas aprobadas que siguen sin uso después de 24 h.
+
+### SGI-027 · Textos de pantalla y fichas de rol desactualizados
+
+- **Área:** textos de pantalla y documentación · **Origen:** Capacitación, C2 (Logística) y C3 (CX)
+- **Qué pasa:**
+  - El panel «Cobertura del depósito 0» dice que se pida la cancelación con «Sin stock — solicitar cancelación a CX». Ese botón ya no existe; el camino real es «Consultar al cliente». El texto está en `monitor-web/src/lib/constants/deposito-0-coverage.ts`.
+  - El caso de Mercado Libre dice «Pendiente de la elección del cliente», pero ese proceso no tiene ese paso.
+  - La Mesa CX ofrece «Filtrar por decisión del cliente» con estados que ya no se pueden elegir desde la pantalla (ver SGI-032).
+  - Las fichas de rol `docs/roles/Bernardo.md` y `docs/roles/Rosa.md` están desactualizadas. La de Bernardo menciona «IE-01, IE-02, IE-05» y el pase a Atención al Cliente.
+- **Criterio de aceptación:** cada texto nombra botones y pasos que existen, y las fichas de rol describen el flujo actual.
+
+### SGI-028 · «Requiere acción» solo muestra severidad Crítica o Alta
+
+- **Área:** Mesa de Logística · **Origen:** Capacitación, C2
+- **Qué pasa:** la columna «Requiere acción» muestra solo incidencias de severidad Crítica o Alta. Una abierta de severidad Media, como «Responsabilidad logística ambigua» (IE-05D), no aparece en ninguna columna. Nadie la ve. (Visto en el código, no en pantalla).
+- **Criterio de aceptación:** toda incidencia abierta del equipo aparece en alguna columna de la mesa. Las de severidad Media pueden ir más abajo, pero tienen que verse.
+
+### SGI-029 · Acciones de las tarjetas de la Mesa de Logística
+
+- **Área:** Mesa de Logística · **Origen:** Capacitación, C2
+- **Qué pasa:**
+  - «Resolver» en la tarjeta hace lo mismo que «Ver»: los dos solo abren la incidencia.
+  - Las tarjetas «En riesgo» no tienen acciones: hay que abrir el pedido para actuar.
+  - No hay botón para contactar al courier: el pase es «Pasar a otro grupo» → Courier.
+  - IE-05D e IE-08D no tienen botones propios, solo «Resolver con otro motivo».
+- **Qué se pide:** que cada botón haga lo que dice, y que las acciones más usadas estén en la tarjeta («Pasar al courier», resoluciones propias de IE-05D e IE-08D).
+
+### SGI-030 · El número «Depósito 0» también cuenta los rechazos de Encuentra (IE-02A1)
+
+- **Área:** Mesa de Logística · **Origen:** Capacitación, C2
+- **Qué pasa:** el contador «Depósito 0» de la mesa suma también los rechazos de Encuentra (IE-02A1). En práctica no hay ninguno, así que no se nota.
+- **Pregunta abierta:** ¿es lo que se quiere? Si no, separar los rechazos en su propio número.
+
+### SGI-031 · El panel de cobertura consulta el stock real de Encuentra desde el ambiente de práctica
+
+- **Área:** ambiente de práctica · **Origen:** Capacitación, C2
+- **Qué pasa:** el panel «Cobertura del depósito 0» consulta el stock real de Encuentra aunque se use desde el ambiente de práctica.
+- **Qué se pide:** que el ambiente de práctica no toque sistemas reales. Que use datos de prueba o deje el panel desactivado.
+
+### SGI-032 · «Casos esperando» quedó inutilizable
+
+- **Área:** casos (Mesa CX) · **Origen:** Capacitación, C3 (CX, segunda línea)
+- **Qué pasa:** el commit `9d0af28f` («fix(mesa-cx): IE-aware incident actions and denser case cards», 29/10) sacó los paneles «Decisión del cliente» y «Espera». Desde entonces no hay forma de dejar un caso esperando hasta una fecha. El indicador «Casos esperando» y la columna «Esperando» quedan siempre en 0.
+- **Qué se pide:** volver a poder dejar un caso esperando hasta una fecha (en la tarjeta o en el detalle del caso). Si esa función ya no se quiere, sacar el indicador, la columna y el filtro.
+- **Pregunta abierta:** ¿CX necesita dejar casos esperando hasta una fecha?
+
+### SGI-033 · El cierre con «Espera» dice que resuelve la incidencia, pero vuelve a Logística
+
+- **Área:** casos (CX) · **Origen:** Capacitación, C3
+- **Qué pasa:** al comunicar un cierre con «Espera», el sistema dice que resuelve la incidencia. En realidad la incidencia vuelve a Logística como «Esperando externo». Después aparece un botón verde «Cerrar caso» que invita a cerrarla igual. La guía del curso dice que no se use mientras el cliente espera.
+- **Qué se pide:** que el texto diga lo que pasa («La incidencia vuelve a Logística en espera»), y que «Cerrar caso» no se ofrezca, o pida confirmación, mientras el cliente espera.
+- **Pregunta abierta:** confirmar el proceso con quien lo define. Mientras el cliente espera, ¿el caso tiene que seguir abierto?
