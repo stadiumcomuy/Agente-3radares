@@ -5,7 +5,23 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 **Tipos:** `bug` (algo funciona mal) · `ux` (funciona, pero cuesta usarlo) · `func` (falta algo).
 **Prioridad:** P1 frena la operación · P2 la vuelve más lenta o propensa a errores · P3 mejora deseable.
 **Estado:** pendiente · en curso · hecho.
-**Revisión de la Capacitación:** última revisión el 14/12 a las 17:30 UTC: revisados A0 a C9 y D1 (taller «Mi día en el SGI»). D2 (evaluación y habilitación) está en curso, todavía sin resumen.
+**Revisión de la Capacitación:** última revisión el 14/12 a las 19:23 UTC. El curso está completo, con 22 capítulos de A0 a D2, y todos están revisados. La sesión ahora arma la página del curso online dentro del SGI y graba videos paso a paso de cada capítulo. Al grabar en pantalla real todavía aparecen hallazgos (por ejemplo, SGI-064).
+
+## Antes de habilitar usuarios: revisar en producción
+
+Esto lo juntó la capacitación (D2, `evaluador.md`, sección 6). Nada se comprobó en producción. Cada punto se comprueba o se decide antes de dar el primer acceso.
+
+| Qué | Por qué importa | Ítem |
+|---|---|---|
+| Versión instalada | El curso se validó en la 1.45.2. La 1.46.0 (11/12) agrega el estado «Sin ingreso a Encuentra» y no cambia ningún paso | — |
+| Calendario «Celda de Incidencias» con horario | Sin horario, los relojes de los equipos centrales no avanzan | SGI-021 |
+| Feriados cargados | Sin ellos, el 25/12 cuenta como día hábil | SGI-021 |
+| Cortes de retiro | Sin ellos, la IE-05 no controla si el courier retira | SGI-053 |
+| Cálculo de la promesa encendido | Apagado, la promesa sale «—» en todas las pantallas | SGI-048 |
+| Nivel de acceso de Marcelo | Operador o administrador: cambia su menú | SGI-047 |
+| Pases de Logística a Stock | El motor los devuelve solo: protegerlos o trabajar con tareas | SGI-060 |
+| Tarea a sucursal desde depósito 0 | Da error. Mientras tanto, se llama y se deja una nota | SGI-059 |
+
 **Origen:** si no se aclara, el ítem salió de la operación. «Capacitación» = lo encontró la sesión Capacitación SGI al recrear los procesos (capítulos A0–B4…).
 
 ## Resumen
@@ -74,6 +90,9 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | SGI-060 | Incidencias (motor) | bug | P2 | Lo que Logística pasa a Stock vuelve solo a Logística, sin aviso | pendiente (decisión) |
 | SGI-061 | Pedidos (ficha) | bug | P2 | Un pedido cancelado figura «Entregado a tiempo» en la ficha | pendiente |
 | SGI-062 | Atención al Cliente | ux | P3 | «Cancelada: Pedido cancelado en Encuentra» parece que no queda nada por hacer, y el cliente sigue esperando | pendiente |
+| SGI-063 | Notas de incidencia | ux | P2 | La nota agregada no aparece al volver a la ficha: queda escondida en «Ver investigación» | pendiente |
+| SGI-064 | Incidencias (pase de grupo) | func | P3 | «Pasar a otro grupo» no tiene campo de nota | pendiente |
+| SGI-065 | Técnico (permisos) | bug | P3 | El contador de la Bandeja de Técnico da error 403 | pendiente (verificar) |
 
 ## Detalle
 
@@ -435,9 +454,9 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 
 ### SGI-033 · El cierre con «Espera» dice que resuelve la incidencia, pero vuelve a Logística
 
-- **Área:** casos (CX) · **Origen:** Capacitación, C3 y D1
+- **Área:** casos (CX) · **Origen:** Capacitación, C3, D1 y D2
 - **Qué pasa:** al comunicar un cierre con «Espera», el sistema dice que resuelve la incidencia. En realidad la incidencia vuelve a Logística como «Esperando externo». Después aparece un botón verde «Cerrar caso» que invita a cerrarla igual. La guía del curso dice que no se use mientras el cliente espera.
-- **También en D1:** mientras el caso espera a Encuentra, la ficha muestra el botón verde «Cerrar caso» con el texto «no se pudieron resolver sus incidencias». Parece un error, pero no lo es: a los 3 minutos el caso se cerró solo.
+- **También en D1 y D2:** mientras el caso espera a Encuentra, la ficha muestra el botón verde «Cerrar caso» con el texto «no se pudieron resolver sus incidencias». Parece un error, pero no lo es: a los 3 minutos el caso se cerró solo.
 - **Qué se pide:** que el texto diga lo que pasa («La incidencia vuelve a Logística en espera»), y que «Cerrar caso» no se ofrezca, o pida confirmación, mientras el cliente espera.
 - **Pregunta abierta:** confirmar el proceso con quien lo define. Mientras el cliente espera, ¿el caso tiene que seguir abierto?
 
@@ -667,3 +686,23 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **Área:** Atención al Cliente · **Origen:** Capacitación, D1
 - **Qué pasa:** a Atención la consulta le aparece como «Cancelada: Pedido cancelado en Encuentra». Es correcto, pero se puede leer como que no queda nada por hacer, cuando el cliente todavía espera una respuesta.
 - **Qué se pide:** que diga «Pedido cancelado en Encuentra: avisale al cliente», o que la consulta siga abierta hasta que Atención le responda.
+
+### SGI-063 · La nota agregada no aparece al volver a la ficha
+
+- **Área:** notas de incidencia · **Origen:** Capacitación, D2 (Evaluación y habilitación)
+- **Qué pasa:** después de agregar una nota, el cuadro queda vacío y la nota se guarda más abajo, dentro de «Ver investigación», que aparece cerrado. Es fácil creer que no se guardó y escribirla dos veces: en la prueba pasó.
+- **A confirmar:** al grabar el video de A2 se vio lo contrario: después de «Agregar nota», el texto seguía en el cuadro, y en una de las pruebas la nota no se guardó. Puede ser un problema del guion de grabación, pero conviene revisarlo.
+- **Criterio de aceptación:** al agregar una nota aparece «Nota guardada» y la nota se ve enseguida, arriba de la actividad. El cuadro se vacía solo si la nota se guardó.
+
+### SGI-064 · «Pasar a otro grupo» no tiene campo de nota
+
+- **Área:** incidencias (pase de grupo) · **Origen:** Capacitación, A2 (lo vio al grabar el video en pantalla real; la guía decía que el campo existía y ya se corrigió)
+- **Qué pasa:** el diálogo de pase pide equipo y motivo, pero no tiene dónde explicar el contexto. Hay que dejar antes una nota en Actividad.
+- **Qué se pide:** un campo de nota, opcional, en el diálogo de pase. La nota queda en la actividad de la incidencia y la ve el grupo que la recibe.
+- **Relacionado:** SGI-060 (pases a Stock que vuelven solos) y SGI-035 (nota vieja en la tarjeta de CX).
+
+### SGI-065 · El contador de la Bandeja de Técnico da error 403
+
+- **Área:** Técnico (permisos) · **Origen:** Capacitación, D2 (anotado de paso, sin investigar)
+- **Qué pasa:** con leo.qa, la consulta del contador de la Bandeja (`tasks/inbox/count?…TECH`) devolvió 403.
+- **Qué se pide:** verificar si en producción le pasa lo mismo al rol Técnico. Si es así, corregir el permiso para que el contador de Leo funcione.
