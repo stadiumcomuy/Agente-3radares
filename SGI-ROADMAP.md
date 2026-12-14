@@ -5,7 +5,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 **Tipos:** `bug` (algo funciona mal) · `ux` (funciona, pero cuesta usarlo) · `func` (falta algo).
 **Prioridad:** P1 frena la operación · P2 la vuelve más lenta o propensa a errores · P3 mejora deseable.
 **Estado:** pendiente · en curso · hecho.
-**Revisión de la Capacitación:** última revisión el 14/12 a las 16:23 UTC: revisados A0 a C9 (todos los capítulos por rol; C2 en tres módulos). Faltan D1 (taller «Mi día en el SGI») y D2 (evaluación y habilitación), que todavía no arrancaron.
+**Revisión de la Capacitación:** última revisión el 14/12 a las 17:30 UTC: revisados A0 a C9 y D1 (taller «Mi día en el SGI»). D2 (evaluación y habilitación) está en curso, todavía sin resumen.
 **Origen:** si no se aclara, el ítem salió de la operación. «Capacitación» = lo encontró la sesión Capacitación SGI al recrear los procesos (capítulos A0–B4…).
 
 ## Resumen
@@ -70,6 +70,10 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | SGI-056 | Usuarios | ux | P3 | Desactivar a alguien no avisa si tiene trabajo abierto | pendiente |
 | SGI-057 | Comunicados | bug | P3 | Apagar Comunicados no oculta los ya enviados | pendiente |
 | SGI-058 | Diálogos (accesibilidad) | ux | P3 | Los avisos amarillos de los diálogos casi no se leen en modo claro | pendiente |
+| SGI-059 | Tareas a sucursal | bug | P1 | Desde un pedido en depósito 0 no se le puede mandar una tarea a una sucursal | pendiente |
+| SGI-060 | Incidencias (motor) | bug | P2 | Lo que Logística pasa a Stock vuelve solo a Logística, sin aviso | pendiente (decisión) |
+| SGI-061 | Pedidos (ficha) | bug | P2 | Un pedido cancelado figura «Entregado a tiempo» en la ficha | pendiente |
+| SGI-062 | Atención al Cliente | ux | P3 | «Cancelada: Pedido cancelado en Encuentra» parece que no queda nada por hacer, y el cliente sigue esperando | pendiente |
 
 ## Detalle
 
@@ -431,8 +435,9 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 
 ### SGI-033 · El cierre con «Espera» dice que resuelve la incidencia, pero vuelve a Logística
 
-- **Área:** casos (CX) · **Origen:** Capacitación, C3
+- **Área:** casos (CX) · **Origen:** Capacitación, C3 y D1
 - **Qué pasa:** al comunicar un cierre con «Espera», el sistema dice que resuelve la incidencia. En realidad la incidencia vuelve a Logística como «Esperando externo». Después aparece un botón verde «Cerrar caso» que invita a cerrarla igual. La guía del curso dice que no se use mientras el cliente espera.
+- **También en D1:** mientras el caso espera a Encuentra, la ficha muestra el botón verde «Cerrar caso» con el texto «no se pudieron resolver sus incidencias». Parece un error, pero no lo es: a los 3 minutos el caso se cerró solo.
 - **Qué se pide:** que el texto diga lo que pasa («La incidencia vuelve a Logística en espera»), y que «Cerrar caso» no se ofrezca, o pida confirmación, mientras el cliente espera.
 - **Pregunta abierta:** confirmar el proceso con quien lo define. Mientras el cliente espera, ¿el caso tiene que seguir abierto?
 
@@ -485,6 +490,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - Los errores de catálogo siguen apagados porque todavía no llega la señal del catálogo.
   - A Estefanía solo le llega lo que otro grupo le pasa a mano, así que su mesa está vacía casi siempre y el indicador «Falta stock» queda en 0.
 - **Es una decisión:** definir qué tiene que hacer Stock en el SGI.
+- **Relacionado:** SGI-060. Aunque alguien le pase una incidencia a Stock a mano, el motor se la devuelve a Logística.
 - **Preguntas abiertas:**
   - ¿Alguna incidencia tiene que ser de Stock desde que se abre? Por ejemplo, las IE-06 o las de catálogo cuando llegue la señal.
   - ¿Cuándo llega la señal del catálogo?
@@ -625,3 +631,39 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **Área:** diálogos (accesibilidad) · **Origen:** Capacitación, C9
 - **Qué pasa:** en modo claro, los avisos son texto amarillo sobre fondo amarillo. Justo son avisos importantes: que se corta la sesión y que la contraseña se muestra una sola vez.
 - **Criterio de aceptación:** los avisos tienen contraste suficiente para leerse (WCAG AA) en modo claro y en modo oscuro.
+
+### SGI-059 · Desde un pedido en depósito 0 no se le puede mandar una tarea a una sucursal
+
+- **Área:** tareas a sucursal · **Origen:** Capacitación, D1 (taller «Mi día en el SGI»)
+- **Qué pasa:** el formulario «Tarea a sucursal» se abre y deja completar todo, pero al enviar dice «Algunos campos tienen valores inválidos» sin decir cuál (el servidor responde 422). La sucursal se toma del depósito del pedido, y el depósito 0 no corresponde a ninguna. El formulario no ofrece elegir la sucursal, aunque el servidor lo admite.
+- **Por qué es P1:** justo en los pedidos de depósito 0, Logística necesita preguntarle a una tienda si tiene la unidad. Hoy tiene que hacerlo por teléfono o WhatsApp y dejar una nota, sin seguimiento en el SGI. Las guías de C2b y C5 decían que se podía; la capacitación ya las corrigió.
+- **Criterio de aceptación:**
+  - Si el pedido no tiene sucursal (depósito 0), el formulario pide elegirla.
+  - La tarea llega a la sucursal elegida.
+  - Si algún campo es inválido, el error dice cuál.
+
+### SGI-060 · Lo que Logística pasa a Stock vuelve solo a Logística, sin aviso
+
+- **Área:** incidencias (motor de reglas) · **Origen:** Capacitación, D1 (también se vio en C5)
+- **Qué pasa:** cuando el motor vuelve a evaluar el pedido, devuelve a Logística la incidencia que se había pasado a Stock, con el motivo `RULE_PRECEDENCE`. El motor solo respeta los pases a CX y a Atención al Cliente (`_RULE_IMMUNE_MANUAL_OWNER_GROUPS`, en `incident_service.py`). Nadie recibe un aviso.
+  - La #89 volvió a los 22 minutos (11/12).
+  - La #10008 volvió a los 35 minutos (14/12).
+- **Por qué importa:** una persona decidió pasarla a Stock y el sistema la deshace en silencio. Stock pierde el caso y Logística lo vuelve a tener sin saber por qué.
+- **Es una decisión:** ¿los pases a Stock (y a otros grupos) también tienen que quedar protegidos, igual que los de CX y Atención?
+- **Criterio de aceptación:** un pase manual a otro grupo se respeta, o, si el motor lo revierte, avisa al grupo y lo deja en el historial con el motivo.
+- **Relacionado:** SGI-039 (al pasar a Stock sigue «Asignada a Bernardo») y SGI-040 (Stock sin incidencias propias).
+
+### SGI-061 · Un pedido cancelado figura «Entregado a tiempo» en la ficha
+
+- **Área:** pedidos (ficha) / medición · **Origen:** Capacitación, D1
+- **Qué pasa:** la ficha de un pedido cancelado dice «Entregado a tiempo», aunque nunca se entregó.
+- **Por qué importa:** si también cuenta en los reportes, infla la promesa cumplida (ver SGI-048).
+- **Qué se pide:**
+  - Que la ficha diga «Cancelado».
+  - Revisar si los cancelados suman como entregados en los reportes y en la promesa, y si es así, sacarlos.
+
+### SGI-062 · «Cancelada: Pedido cancelado en Encuentra» confunde a Atención al Cliente
+
+- **Área:** Atención al Cliente · **Origen:** Capacitación, D1
+- **Qué pasa:** a Atención la consulta le aparece como «Cancelada: Pedido cancelado en Encuentra». Es correcto, pero se puede leer como que no queda nada por hacer, cuando el cliente todavía espera una respuesta.
+- **Qué se pide:** que diga «Pedido cancelado en Encuentra: avisale al cliente», o que la consulta siga abierta hasta que Atención le responda.
