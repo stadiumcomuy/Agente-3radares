@@ -5,7 +5,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 **Tipos:** `bug` (algo funciona mal) · `ux` (funciona, pero cuesta usarlo) · `func` (falta algo).
 **Prioridad:** P1 frena la operación · P2 la vuelve más lenta o propensa a errores · P3 mejora deseable.
 **Estado:** pendiente · en curso · hecho.
-**Revisión de la Capacitación:** última revisión el 14/12 a las 19:23 UTC. El curso está completo, con 22 capítulos de A0 a D2, y todos están revisados. La sesión ahora arma la página del curso online dentro del SGI y graba videos paso a paso de cada capítulo. Al grabar en pantalla real todavía aparecen hallazgos (por ejemplo, SGI-064).
+**Revisión de la Capacitación:** última revisión el 14/12 a las 22:23 UTC. El curso está completo, con 22 capítulos de A0 a D2, y todos están revisados. También están grabados y revisados los 22 videos paso a paso de la página del curso online (rama local `feat/curso-online`, sin subir). La sesión está esperando una respuesta del usuario.
 
 ## Antes de habilitar usuarios: revisar en producción
 
@@ -93,6 +93,8 @@ Esto lo juntó la capacitación (D2, `evaluador.md`, sección 6). Nada se compro
 | SGI-063 | Notas de incidencia | ux | P2 | La nota agregada no aparece al volver a la ficha: queda escondida en «Ver investigación» | pendiente |
 | SGI-064 | Incidencias (pase de grupo) | func | P3 | «Pasar a otro grupo» no tiene campo de nota | pendiente |
 | SGI-065 | Técnico (permisos) | bug | P3 | El contador de la Bandeja de Técnico da error 403 | pendiente (verificar) |
+| SGI-066 | Incidencia (pantalla) | bug | P2 | En incidencias cortas, la cabecera se achica y se agranda sola al bajar, y los clics caen en otro lado | en curso (sesión aparte) |
+| SGI-067 | Comunicados (pantalla) | bug | P2 | En pantallas bajas, «Nuevo comunicado» deja el botón de enviar cortado y no se puede llegar | en curso (sesión aparte) |
 
 ## Detalle
 
@@ -691,7 +693,7 @@ Esto lo juntó la capacitación (D2, `evaluador.md`, sección 6). Nada se compro
 
 - **Área:** notas de incidencia · **Origen:** Capacitación, D2 (Evaluación y habilitación)
 - **Qué pasa:** después de agregar una nota, el cuadro queda vacío y la nota se guarda más abajo, dentro de «Ver investigación», que aparece cerrado. Es fácil creer que no se guardó y escribirla dos veces: en la prueba pasó.
-- **A confirmar:** al grabar el video de A2 se vio lo contrario: después de «Agregar nota», el texto seguía en el cuadro, y en una de las pruebas la nota no se guardó. Puede ser un problema del guion de grabación, pero conviene revisarlo.
+- **Aclarado al grabar A2:** que la nota no se guardara fue culpa de SGI-066. La cabecera saltó y el clic en «Agregar nota» cayó en otro lado. Al volver a grabar, la nota se guardó bien.
 - **Criterio de aceptación:** al agregar una nota aparece «Nota guardada» y la nota se ve enseguida, arriba de la actividad. El cuadro se vacía solo si la nota se guardó.
 
 ### SGI-064 · «Pasar a otro grupo» no tiene campo de nota
@@ -705,4 +707,21 @@ Esto lo juntó la capacitación (D2, `evaluador.md`, sección 6). Nada se compro
 
 - **Área:** Técnico (permisos) · **Origen:** Capacitación, D2 (anotado de paso, sin investigar)
 - **Qué pasa:** con leo.qa, la consulta del contador de la Bandeja (`tasks/inbox/count?…TECH`) devolvió 403.
+- **Se repitió:** volvió a dar 403 dos veces en la grabación completa de los videos (14/12).
 - **Qué se pide:** verificar si en producción le pasa lo mismo al rol Técnico. Si es así, corregir el permiso para que el contador de Leo funcione.
+
+### SGI-066 · En incidencias cortas, la cabecera se achica y se agranda sola al bajar
+
+- **Área:** pantalla de incidencia · **Origen:** Capacitación, grabación de los videos paso a paso (A2)
+- **Qué pasa:** en una incidencia con poco contenido, al bajar la página la cabecera se achica y se agranda sola varias veces. Al achicarse, la página se acorta y la cabecera vuelve a abrirse, así en bucle. Un clic puede caer en otro lado: en la grabación, un clic en «Agregar nota» falló y la nota no se guardó (ver SGI-063).
+- **Causa técnica (de la capacitación):** `useScrolledPast` y su IntersectionObserver en `incident-case-summary.tsx` entran en bucle en páginas cortas. Se reproduce con una ventana de unos 1441×729.
+- **Estado:** la sesión de capacitación abrió una sesión aparte para arreglarlo en su propia rama, sin subir todavía.
+- **Criterio de aceptación:** en una incidencia corta, la cabecera no cambia de tamaño al bajar y los botones no se mueven.
+
+### SGI-067 · En pantallas bajas, «Nuevo comunicado» deja el botón de enviar cortado
+
+- **Área:** comunicados (diálogo) · **Origen:** Capacitación, grabación de los videos paso a paso (B4)
+- **Qué pasa:** con «Elegir sucursales» marcado, el diálogo es más alto que una ventana de 729 píxeles. El botón «Enviar comunicado» queda cortado y no hay forma de bajar hasta él.
+- **Causa técnica (de la capacitación):** `ui/dialog.tsx` no tiene altura máxima ni desplazamiento. Afecta a todos los diálogos largos, no solo a este.
+- **Estado:** la sesión de capacitación abrió una sesión aparte para arreglarlo en su propia rama, sin subir todavía.
+- **Criterio de aceptación:** en 1366×650 y 1441×729, todos los diálogos dejan llegar a su botón principal.
