@@ -5,7 +5,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 **Tipos:** `bug` (algo funciona mal) · `ux` (funciona, pero cuesta usarlo) · `func` (falta algo).
 **Prioridad:** P1 frena la operación · P2 la vuelve más lenta o propensa a errores · P3 mejora deseable.
 **Estado:** pendiente · en curso · hecho.
-**Revisión de la Capacitación:** última revisión el 11/12 a las 22:23 UTC: revisados A0 a C6 (C2 en tres módulos: C2a, C2b y C2c); falta C7 «Responsable técnico», que todavía no arrancó.
+**Revisión de la Capacitación:** última revisión el 14/12 a las 13:23 UTC: revisados A0 a C7 (C2 en tres módulos: C2a, C2b y C2c); falta C8 «Gerencia», que todavía no arrancó.
 **Origen:** si no se aclara, el ítem salió de la operación. «Capacitación» = lo encontró la sesión Capacitación SGI al recrear los procesos (capítulos A0–B4…).
 
 ## Resumen
@@ -54,6 +54,10 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | SGI-040 | Stock y catálogo | func | P3 | Ninguna regla le abre incidencias a Stock: su mesa está casi siempre vacía | pendiente (decisión) |
 | SGI-041 | Seguridad (web) | bug | P1 | La versión instalada de Next.js tiene una vulnerabilidad de seguridad conocida | pendiente (verificar) |
 | SGI-042 | Coordinación courier | ux | P2 | La columna «Último aviso» muestra lo último que informó el courier, no el último reclamo de Will | pendiente |
+| SGI-043 | Sincronización | bug | P2 | «Subir CSV» sube el archivo apenas se elige, sin confirmar, y puede abrir y cerrar incidencias | pendiente |
+| SGI-044 | Sincronización / Torre de Control | bug | P2 | Si nunca hubo sincronización, Sincronización muestra «Sin datos» en gris y la Torre avisa «DATOS ATRASADOS» | pendiente |
+| SGI-045 | Incidencias IE-07 | bug | P2 | Clasificar como IE-07 no pasa la incidencia a Técnico, y la IE-07 no tiene resoluciones propias | pendiente |
+| SGI-046 | Técnico (permisos) | ux | P3 | Técnico no tiene en el menú Modos operativos ni Interruptores, aunque los puede abrir por dirección | pendiente (decisión) |
 
 ## Detalle
 
@@ -283,6 +287,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **Qué pasa:** todos los usuarios ven «Sincronización» en el menú, aunque según la Ayuda sirve para cargar a mano el archivo de Encuentra.
 - **Qué se pide:** que la carga manual la vean solo quienes la usan. Si los demás necesitan saber si los datos están al día, mostrarles solo el estado de la última actualización.
 - **Pregunta abierta:** ¿quién tiene que poder cargar el archivo de Encuentra a mano?
+- **Relacionado:** SGI-043. «Subir CSV» no pide confirmación, así que cualquiera que llegue a esa pantalla puede cambiar datos con un clic.
 
 ### SGI-018 · La Visita guiada se recuerda por navegador, no por usuario
 
@@ -353,7 +358,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 
 ### SGI-027 · Textos de pantalla y fichas de rol desactualizados
 
-- **Área:** textos de pantalla y documentación · **Origen:** Capacitación, C2 (Logística), C3 (CX), C4 (Atención al Cliente), C5 (Stock) y C6 (Courier / Flex)
+- **Área:** textos de pantalla y documentación · **Origen:** Capacitación, C2 (Logística), C3 (CX), C4 (Atención al Cliente), C5 (Stock), C6 (Courier / Flex) y C7 (Responsable técnico)
 - **Qué pasa:**
   - El panel «Cobertura del depósito 0» dice que se pida la cancelación con «Sin stock — solicitar cancelación a CX». Ese botón ya no existe; el camino real es «Consultar al cliente». El texto está en `monitor-web/src/lib/constants/deposito-0-coverage.ts`.
   - El caso de Mercado Libre dice «Pendiente de la elección del cliente», pero ese proceso no tiene ese paso.
@@ -366,6 +371,11 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
     - `soporte/_data/formacion.ts` dice que UES, DAC, Flex y PedidosYa están «en modo activo». En práctica figuran «sin integración». Hay que confirmar cómo están en producción.
     - `pantallas.ts` dice que los números de la Mesa Courier quedan en cero «mientras las IE de courier estén apagadas». La causa real es que esas incidencias son de Logística y CX.
     - `procesos.ts` manda a buscar las «Brechas courier» en la Mesa Courier, pero ese cuadro solo está en la Mesa Logística.
+  - (C7) Más contradicciones de la Ayuda:
+    - `roles.ts`, `pantallas.ts` y `formacion.ts` dicen que las IE-07 no se generan, pero `ies.ts` y la regla marcan IE-07D como activa.
+    - `pantallas.ts` dice que Sincronización es solo para administradores, pero Técnico la tiene en el menú (ver SGI-017).
+    - `ies.ts` lista IE-09A y IE-09D como incidencias en espera; hoy son eventos del sistema.
+  - (C7) `docs/roles/Leo.md` está en parte desactualizado: el identificador del rol y las referencias al código.
   - (C6) `docs/roles/Will.md` está desactualizado. Dice que IE-05 es de Will y que está apagada. También dice que la configuración es de solo lectura, cuando los contactos se editan. No menciona Coordinación courier, los lotes ni los contactos.
 - **Criterio de aceptación:** cada texto nombra botones y pasos que existen, y las fichas de rol describen el flujo actual.
 
@@ -478,3 +488,38 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
   - «Último dato del courier»: lo que informó el courier y cuándo.
   - «Último reclamo»: cuándo reclamó Will. Sale del registro de reclamos de SGI-005.
 - **Criterio de aceptación:** al mandar un lote o copiar un resumen, «Último reclamo» se actualiza con la fecha.
+
+### SGI-043 · «Subir CSV» sube el archivo sin confirmar
+
+- **Área:** Sincronización · **Origen:** Capacitación, C7 (Responsable técnico)
+- **Qué pasa:** el archivo se sube en cuanto se elige, sin confirmar (`handleFileChange` en `app/sync/page.tsx`), y puede abrir y cerrar incidencias. Lo puede usar cualquier operador que llegue a esa pantalla. (Se vio en el código, no se probó en práctica para no alterar los datos).
+- **Por qué importa:** un archivo equivocado cambia datos de producción con un clic. Junto con SGI-017, el riesgo lo tiene cualquiera que vea la pantalla.
+- **Criterio de aceptación:**
+  - Después de elegir el archivo se muestra un resumen: nombre, cantidad de filas y fecha de los datos. Se sube recién con «Confirmar».
+  - Solo pueden subir los roles autorizados (ver SGI-017).
+  - Cada subida queda en el historial con usuario, fecha y hora, archivo y resultado.
+
+### SGI-044 · Si nunca hubo sincronización, las pantallas dan señales distintas
+
+- **Área:** Sincronización / Torre de Control · **Origen:** Capacitación, C7
+- **Qué pasa:** si nunca llegó una sincronización, Sincronización muestra «Sin datos» en gris y no aparece la franja amarilla, que solo sale con el estado «desactualizado». La Torre de Control sí avisa «DATOS ATRASADOS» en naranja.
+- **Por qué importa:** la primera tarea del responsable técnico es controlar que los datos estén al día. Si mira Sincronización, no se entera del problema.
+- **Criterio de aceptación:** «nunca sincronizó» se trata como el peor caso de «desactualizado». Sincronización muestra la franja de aviso, y las dos pantallas dicen lo mismo.
+
+### SGI-045 · IE-07: no llega a Técnico y no tiene resoluciones propias
+
+- **Área:** incidencias de integración (IE-07) · **Origen:** Capacitación, C7
+- **Qué pasa:**
+  - Cuando una mesa clasifica un pedido como IE-07, la incidencia queda en el grupo que la clasificó, que tiene que pasarla a Técnico a mano.
+  - Salvo IE-07A, la IE-07 no tiene botones propios: solo ofrece «Resolver con otro motivo», con motivos que no corresponden (por ejemplo «Pedido recuperado — stock encontrado»).
+- **Criterio de aceptación:**
+  - Al clasificar como IE-07, la incidencia pasa sola a Técnico / Integraciones y queda en el historial.
+  - Las IE-07 tienen sus propios motivos de resolución.
+- **Nota:** el mismo problema de botones que SGI-029 (IE-05D, IE-08D). Conviene revisar todas las IE juntas.
+
+### SGI-046 · Técnico no tiene en el menú Modos operativos ni Interruptores
+
+- **Área:** Técnico (permisos y menú) · **Origen:** Capacitación, C7
+- **Qué pasa:** el rol Técnico no ve Modos operativos ni Interruptores en el menú, pero puede abrirlos escribiendo la dirección.
+- **Es una decisión:** si Técnico tiene que usarlos, se agregan a su menú. Si no, el sistema también tiene que bloquear la entrada por dirección.
+- **Pregunta abierta:** ¿Leo tiene que poder ver o cambiar Modos operativos e Interruptores?
