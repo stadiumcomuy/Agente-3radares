@@ -5,7 +5,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 **Tipos:** `bug` (algo funciona mal) · `ux` (funciona, pero cuesta usarlo) · `func` (falta algo).
 **Prioridad:** P1 frena la operación · P2 la vuelve más lenta o propensa a errores · P3 mejora deseable.
 **Estado:** pendiente · en curso · hecho.
-**Revisión de la Capacitación:** última revisión el 14/12 a las 13:23 UTC: revisados A0 a C7 (C2 en tres módulos: C2a, C2b y C2c); falta C8 «Gerencia», que todavía no arrancó.
+**Revisión de la Capacitación:** última revisión el 14/12 a las 16:23 UTC: revisados A0 a C9 (todos los capítulos por rol; C2 en tres módulos). Faltan D1 (taller «Mi día en el SGI») y D2 (evaluación y habilitación), que todavía no arrancaron.
 **Origen:** si no se aclara, el ítem salió de la operación. «Capacitación» = lo encontró la sesión Capacitación SGI al recrear los procesos (capítulos A0–B4…).
 
 ## Resumen
@@ -58,6 +58,18 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 | SGI-044 | Sincronización / Torre de Control | bug | P2 | Si nunca hubo sincronización, Sincronización muestra «Sin datos» en gris y la Torre avisa «DATOS ATRASADOS» | pendiente |
 | SGI-045 | Incidencias IE-07 | bug | P2 | Clasificar como IE-07 no pasa la incidencia a Técnico, y la IE-07 no tiene resoluciones propias | pendiente |
 | SGI-046 | Técnico (permisos) | ux | P3 | Técnico no tiene en el menú Modos operativos ni Interruptores, aunque los puede abrir por dirección | pendiente (decisión) |
+| SGI-047 | Gerencia (permisos) | ux | P2 | Nivel de acceso de Marcelo: la Ayuda dice administrador, el usuario es operador | pendiente (decisión) |
+| SGI-048 | Medición (promesa) | bug | P2 | La promesa muestra 100 % con la mayoría de las líneas sin medir, y «Sin evidencia: 0» es de otra semana | pendiente |
+| SGI-049 | Reportes | ux | P3 | «Sucursal» suma el depósito central en el Panel Ejecutivo y lo separa en el Tablero | pendiente |
+| SGI-050 | Panel Ejecutivo | ux | P3 | El Panel Ejecutivo no se actualiza solo ni dice a qué hora se tomaron los datos | pendiente |
+| SGI-051 | Juego de sucursales | ux | P3 | El Juego da medallas y «sucursal de la semana» con 0 % de resultados | pendiente |
+| SGI-052 | Reportes | func | P3 | No hay exportación ni envío de reportes por correo | pendiente |
+| SGI-053 | Couriers (cortes de retiro) | bug | P1 | No hay cortes de retiro cargados: el sistema no detecta cuando un courier no retira | pendiente (verificar) |
+| SGI-054 | Usuarios (seguridad) | bug | P2 | Un usuario nuevo no está obligado a cambiar la contraseña, y la única regla es tener 8 caracteres | pendiente |
+| SGI-055 | Configuración (auditoría) | func | P2 | Los cambios de configuración no se ven, varios ni se registran, y se guardan sin confirmar ni motivo | pendiente |
+| SGI-056 | Usuarios | ux | P3 | Desactivar a alguien no avisa si tiene trabajo abierto | pendiente |
+| SGI-057 | Comunicados | bug | P3 | Apagar Comunicados no oculta los ya enviados | pendiente |
+| SGI-058 | Diálogos (accesibilidad) | ux | P3 | Los avisos amarillos de los diálogos casi no se leen en modo claro | pendiente |
 
 ## Detalle
 
@@ -313,11 +325,12 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 
 ### SGI-021 · Calendarios sin horario ni feriados: los relojes de SLA se calculan mal
 
-- **Área:** medición (calendarios y relojes SRI/SRE) · **Origen:** Capacitación, B5 (Cómo nos medimos)
+- **Área:** medición (calendarios y relojes SRI/SRE) · **Origen:** Capacitación, B5 (Cómo nos medimos) y C9 (Administración)
 - **Qué pasa:**
   - En el ambiente de práctica, el calendario de la celda de incidencias no tiene horario cargado. Por eso el SRI muestra a la vez «Consumido: 0m / 30m» y «Vencido hace 3 h».
   - Ningún calendario tiene feriados cargados, por ejemplo el 25 de diciembre.
 - **Por qué es P1:** si en producción pasa lo mismo, los relojes cuentan horas que no son laborables y las métricas salen mal. El 25/12 y el 1/1 están cerca.
+- **Confirmado en C9 (Administración):** el calendario «Celda de Incidencias» (`INCIDENT_CELL`) tiene los siete días en «Cerrado». Lo usan el reloj SRI y el SRE de los siete grupos centrales, así que en práctica esos relojes no avanzan y nada vence. Hay otro calendario, «Cell Incidencias» (`CELL_INCIDENCIAS`), de lunes a viernes de 9 a 18, que según los parámetros ningún reloj usa. Parece un duplicado: hay que dejar uno solo, con horario, y apuntar los relojes a ese.
 - **Qué se pide:**
   - Confirmar que en producción cada calendario tiene su horario.
   - Cargar los feriados de Uruguay en todos los calendarios, antes del 25/12.
@@ -358,7 +371,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 
 ### SGI-027 · Textos de pantalla y fichas de rol desactualizados
 
-- **Área:** textos de pantalla y documentación · **Origen:** Capacitación, C2 (Logística), C3 (CX), C4 (Atención al Cliente), C5 (Stock), C6 (Courier / Flex) y C7 (Responsable técnico)
+- **Área:** textos de pantalla y documentación · **Origen:** Capacitación, C2 (Logística), C3 (CX), C4 (Atención al Cliente), C5 (Stock), C6 (Courier / Flex), C7 (Responsable técnico), C8 (Gerencia) y C9 (Administración)
 - **Qué pasa:**
   - El panel «Cobertura del depósito 0» dice que se pida la cancelación con «Sin stock — solicitar cancelación a CX». Ese botón ya no existe; el camino real es «Consultar al cliente». El texto está en `monitor-web/src/lib/constants/deposito-0-coverage.ts`.
   - El caso de Mercado Libre dice «Pendiente de la elección del cliente», pero ese proceso no tiene ese paso.
@@ -376,6 +389,8 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
     - `pantallas.ts` dice que Sincronización es solo para administradores, pero Técnico la tiene en el menú (ver SGI-017).
     - `ies.ts` lista IE-09A y IE-09D como incidencias en espera; hoy son eventos del sistema.
   - (C7) `docs/roles/Leo.md` está en parte desactualizado: el identificador del rol y las referencias al código.
+  - (C8) La Ayuda dice que la franja «Tu equipo» está arriba de cualquier mesa, pero en la de Gerencia no aparece. También dice que la mesa de Gerencia «resume cada área», pero solo muestra las incidencias abiertas por equipo. `docs/roles/Marcelo.md` describe pestañas de Reportes que ya no existen.
+  - (C9) `docs/roles/Fernando.md` dice que Fernando ajusta las Reglas IE, pero son de solo lectura. También dice que la IE-03 es suya y que Contingencia pausa «alertas no críticas», cuando en realidad pausa la búsqueda de todas las incidencias. La Ayuda de Configuración no menciona Interruptores y habla de tres grupos, cuando son cuatro. `docs/05-configuration.md` dice que todo cambio queda registrado, y no es así (ver SGI-055).
   - (C6) `docs/roles/Will.md` está desactualizado. Dice que IE-05 es de Will y que está apagada. También dice que la configuración es de solo lectura, cuando los contactos se editan. No menciona Coordinación courier, los lotes ni los contactos.
 - **Criterio de aceptación:** cada texto nombra botones y pasos que existen, y las fichas de rol describen el flujo actual.
 
@@ -448,11 +463,12 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 
 ### SGI-038 · Textos sin voseo y código de alerta repetido
 
-- **Área:** textos de pantalla · **Origen:** Capacitación, C4 y C5
+- **Área:** textos de pantalla · **Origen:** Capacitación, C4, C5 y C9
 - **Qué pasa:**
   - «Marcar la consulta como resuelta» dice «elija «Quitar de la mesa»» (usted).
   - El diálogo «Asignar responsable» dice «Asigna un grupo…» (tercera persona).
   - La marca de la tarjeta repite el código: «IE-02A2 · IE-02A2: Sin depósito asignable».
+  - (C9) La misma acción tiene dos nombres: el menú dice «Restablecer contraseña» y el diálogo «Resetear contraseña».
 - **Qué se pide:** voseo en todos los textos («elegí», «asigná») y el código una sola vez. Conviene revisar todo el sistema buscando «usted», «elija», «seleccione», «asigne».
 
 ### SGI-039 · Al pasar una incidencia a Stock sigue «Asignada a Bernardo»
@@ -523,3 +539,89 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 - **Qué pasa:** el rol Técnico no ve Modos operativos ni Interruptores en el menú, pero puede abrirlos escribiendo la dirección.
 - **Es una decisión:** si Técnico tiene que usarlos, se agregan a su menú. Si no, el sistema también tiene que bloquear la entrada por dirección.
 - **Pregunta abierta:** ¿Leo tiene que poder ver o cambiar Modos operativos e Interruptores?
+
+### SGI-047 · Nivel de acceso de Marcelo
+
+- **Área:** Gerencia (permisos) · **Origen:** Capacitación, C8 (Gerencia)
+- **Qué pasa:** la Ayuda y `docs/roles/Marcelo.md` dicen que Marcelo es administrador, con Administración y Configuración. El usuario de práctica es operador y no entra a Administración.
+- **Es una decisión:** define su menú y lo que dice la guía de Gerencia.
+- **Pregunta abierta:** en producción, ¿Marcelo es administrador u operador?
+
+### SGI-048 · La promesa muestra 100 % con la mayoría de las líneas sin medir
+
+- **Área:** medición (promesa de despacho) · **Origen:** Capacitación, C8
+- **Qué pasa:**
+  - La tarjeta de Resumen dice «20 de 20» (100 %) y no menciona las 57 líneas sin evidencia ni las 28 pendientes. Para verlas hay que bajar a la tabla o abrir el número.
+  - En el Tablero, «Sin evidencia: 0 líneas» aparece al lado del 100 % de la semana 50, pero corresponde a la semana en curso (`team-week-promise-card.tsx:58`, `current.noEvidence`). La semana 50 tenía 57.
+- **Por qué importa:** Gerencia ve un 100 % que en realidad mide una parte chica de las líneas.
+- **Criterio de aceptación:** junto al porcentaje se ve cuántas líneas se midieron sobre el total («20 de 105 medidas»). Cada número del Tablero corresponde a la semana que dice.
+
+### SGI-049 · «Sucursal» significa dos cosas distintas
+
+- **Área:** Reportes / Panel Ejecutivo · **Origen:** Capacitación, C8
+- **Qué pasa:** en el Panel Ejecutivo, «Sucursal» suma el depósito central (63 incidencias). En el Tablero, sucursales y depósito central van separados (35 y 28).
+- **Criterio de aceptación:** el mismo nombre significa lo mismo en todas las pantallas. Si se suman, la etiqueta dice «Sucursales + depósito central».
+
+### SGI-050 · El Panel Ejecutivo no se actualiza solo ni dice la hora de los datos
+
+- **Área:** Panel Ejecutivo (mesa de Gerencia) · **Origen:** Capacitación, C8
+- **Qué pasa:** según el código, la mesa no se actualiza sola. Muestra solo el día, no a qué hora se tomaron los datos.
+- **Criterio de aceptación:** se muestra «Datos de las 10:42» y la mesa se actualiza cada pocos minutos, o tiene un botón para actualizarla.
+
+### SGI-051 · El Juego da medallas sin resultados
+
+- **Área:** Juego de sucursales · **Origen:** Capacitación, C8
+- **Qué pasa:** en la semana 50, las doce sucursales con SRE tenían 0,0 % y aun así cuatro quedaron en Oro y hubo «La sucursal de la semana».
+- **Qué se pide:** un mínimo de resultados para dar medallas y elegir la sucursal de la semana. Si nadie llega, ese premio no se da.
+
+### SGI-052 · No hay exportación ni envío de reportes por correo
+
+- **Área:** Reportes · **Origen:** Capacitación, B5 y C8
+- **Qué pasa:** los reportes no se pueden exportar (Excel o CSV) ni mandar por correo de forma periódica.
+- **Pregunta abierta:** ¿qué reportes necesita Gerencia fuera del SGI, y con qué frecuencia?
+
+### SGI-053 · No hay cortes de retiro cargados
+
+- **Área:** couriers (configuración de cortes de retiro) · **Origen:** Capacitación, C6 y C9 (Administración)
+- **Qué pasa:** no hay ningún corte de retiro cargado. Sin ellos, la IE-05 no controla el depósito ni el courier, y el sistema no detecta cuando un courier no retira.
+- **Por qué es P1:** controlar que los couriers retiren es el trabajo principal de Will (ver SGI-005). Si en producción tampoco hay cortes cargados, el SGI no avisa de los levantes que no se cumplieron.
+- **Qué se pide:** confirmar si en producción hay cortes cargados. Si no, cargar la hora límite de retiro de cada courier en cada depósito.
+
+### SGI-054 · Un usuario nuevo no está obligado a cambiar la contraseña
+
+- **Área:** usuarios (seguridad) · **Origen:** Capacitación, C9
+- **Qué pasa:** el alta no obliga a cambiar la contraseña inicial en el primer ingreso, y la única regla es tener 8 caracteres. La guía lo resuelve restableciéndola después del alta.
+- **Criterio de aceptación:** en el primer ingreso, el usuario tiene que elegir una contraseña propia. La contraseña inicial vence si no se usa.
+
+### SGI-055 · Los cambios de configuración no se ven, varios no se registran y se guardan sin confirmar
+
+- **Área:** configuración (auditoría) · **Origen:** Capacitación, C9
+- **Qué pasa:**
+  - Parámetros, metas, interruptores y cortes de retiro quedan registrados en la base (`config_audit_log`), pero no hay pantalla para verlos.
+  - Los cambios de plazos SLA, calendarios, sucursales y usuarios no quedan ni siquiera ahí.
+  - El cambio de modo operativo (por ejemplo, pasar a Contingencia) no guarda quién lo hizo.
+  - Parámetros y Metas se guardan sin confirmación ni motivo, aunque hay parámetros marcados «Crítico».
+  - `docs/05-configuration.md` dice que todo cambio queda registrado. No es así.
+- **Qué se pide:** la misma regla que SGI-002: cada cambio de configuración queda registrado con quién, cuándo, valor anterior y valor nuevo, y se puede consultar en una pantalla de historial.
+- **Criterio de aceptación:**
+  - Todos los cambios de configuración, incluidos el modo operativo, los plazos, los calendarios, las sucursales y los usuarios, quedan en el historial.
+  - Hay una pantalla «Historial de cambios» para administradores.
+  - Los parámetros «Crítico» piden confirmación y motivo.
+
+### SGI-056 · Desactivar a alguien no avisa si tiene trabajo abierto
+
+- **Área:** usuarios · **Origen:** Capacitación, C9
+- **Qué pasa:** según el código, al desactivar un usuario no se avisa si tiene incidencias, tareas o casos asignados, y ese trabajo no se reasigna.
+- **Criterio de aceptación:** antes de desactivar, se muestra cuánto trabajo abierto tiene esa persona y se ofrece reasignarlo, o dejarlo sin asignar en su grupo.
+
+### SGI-057 · Apagar Comunicados no oculta los ya enviados
+
+- **Área:** comunicados · **Origen:** Capacitación, C9
+- **Qué pasa:** el interruptor dice «apagado, la sección no está disponible», pero en la Bandeja siguen a la vista los comunicados ya enviados. Solo desaparece el botón para mandar uno nuevo.
+- **Qué se pide:** que el interruptor haga lo que dice, o cambiar la descripción a lo que hace («apagado, no se pueden mandar comunicados nuevos»).
+
+### SGI-058 · Los avisos amarillos de los diálogos casi no se leen
+
+- **Área:** diálogos (accesibilidad) · **Origen:** Capacitación, C9
+- **Qué pasa:** en modo claro, los avisos son texto amarillo sobre fondo amarillo. Justo son avisos importantes: que se corta la sesión y que la contraseña se muestra una sola vez.
+- **Criterio de aceptación:** los avisos tienen contraste suficiente para leerse (WCAG AA) en modo claro y en modo oscuro.
