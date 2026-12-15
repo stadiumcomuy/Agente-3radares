@@ -5,7 +5,7 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 **Tipos:** `bug` (algo funciona mal) · `ux` (funciona, pero cuesta usarlo) · `func` (falta algo).
 **Prioridad:** P1 frena la operación · P2 la vuelve más lenta o propensa a errores · P3 mejora deseable.
 **Estado:** pendiente · en curso · hecho.
-**Revisión de la Capacitación:** última revisión el 14/12 a las 22:23 UTC. El curso está completo, con 22 capítulos de A0 a D2, y todos están revisados. También están grabados y revisados los 22 videos paso a paso de la página del curso online (rama local `feat/curso-online`, sin subir). La sesión está esperando una respuesta del usuario.
+**Revisión de la Capacitación:** última revisión el 15/12 a las 15:07 UTC. El curso está completo (22 capítulos, de A0 a D2) y tiene sus videos paso a paso. Ahora la sesión suma el glosario de IE (una página por IE) y una prueba final de 20 preguntas. Todo queda en commits locales de la rama `feat/curso-online`, sin subir.
 
 ## Antes de habilitar usuarios: revisar en producción
 
@@ -21,6 +21,7 @@ Esto lo juntó la capacitación (D2, `evaluador.md`, sección 6). Nada se compro
 | Nivel de acceso de Marcelo | Operador o administrador: cambia su menú | SGI-047 |
 | Pases de Logística a Stock | El motor los devuelve solo: protegerlos o trabajar con tareas | SGI-060 |
 | Tarea a sucursal desde depósito 0 | Da error. Mientras tanto, se llama y se deja una nota | SGI-059 |
+| Dónde se publican los videos del curso | Son unos 180 MB y hoy se ven sin iniciar sesión, con solo tener el enlace (`public/`). Hay que decidir dónde se sirven en producción | — |
 
 **Origen:** si no se aclara, el ítem salió de la operación. «Capacitación» = lo encontró la sesión Capacitación SGI al recrear los procesos (capítulos A0–B4…).
 
@@ -95,6 +96,7 @@ Esto lo juntó la capacitación (D2, `evaluador.md`, sección 6). Nada se compro
 | SGI-065 | Técnico (permisos) | bug | P3 | El contador de la Bandeja de Técnico da error 403 | pendiente (verificar) |
 | SGI-066 | Incidencia (pantalla) | bug | P2 | En incidencias cortas, la cabecera se achica y se agranda sola al bajar, y los clics caen en otro lado | en curso (sesión aparte) |
 | SGI-067 | Comunicados (pantalla) | bug | P2 | En pantallas bajas, «Nuevo comunicado» deja el botón de enviar cortado y no se puede llegar | en curso (sesión aparte) |
+| SGI-068 | Atención al Cliente | bug | P3 | «Escalar a CX» aparece en gris en el menú | pendiente (verificar) |
 
 ## Detalle
 
@@ -405,6 +407,7 @@ Esto lo juntó la capacitación (D2, `evaluador.md`, sección 6). Nada se compro
   - (C4) `docs/roles/AtencionCliente.md` y `docs/roles/README.md` dicen que Atención al Cliente es de solo consulta; en el sistema es operador. Además, AtencionCliente.md lista IE-10/11/12 como propias, dice que la nota del escalamiento no tiene campos (hoy tiene dos obligatorios) y no menciona seguimientos, Clasificar pedido, Consulta sin pedido, Casos generales ni la pestaña de Arrow. El docstring de `scripts/seed_qa_users.py:23` dice que el usuario de ATC se maneja afuera.
   - (C5) `docs/roles/Estefania.md` lista las IE-06 como propias y arma el día alrededor de ellas, y `soporte/_data/roles.ts` declara a Stock dueño de IE (`ieOwners: ['STOCK']`). Hoy ninguna IE es de Stock (ver SGI-040). La Ayuda del sistema dice lo mismo.
   - (C5) La descripción de la mesa de Stock, «Gestión de errores de publicación e inventario», promete más de lo que hoy hace.
+  - (Glosario de IE, 15/12) En pantalla, IE-05D se llama «Responsabilidad logística ambigua», pero la regla real es que ningún courier informó nada sobre el envío. Hay que cambiar el nombre para que diga lo que detecta la regla. Ver también SGI-028, que usa ese nombre.
   - (C6) La Ayuda se contradice sobre couriers:
     - `soporte/_data/formacion.ts` dice que UES, DAC, Flex y PedidosYa están «en modo activo». En práctica figuran «sin integración». Hay que confirmar cómo están en producción.
     - `pantallas.ts` dice que los números de la Mesa Courier quedan en cero «mientras las IE de courier estén apagadas». La causa real es que esas incidencias son de Logística y CX.
@@ -725,3 +728,9 @@ Esto lo juntó la capacitación (D2, `evaluador.md`, sección 6). Nada se compro
 - **Causa técnica (de la capacitación):** `ui/dialog.tsx` no tiene altura máxima ni desplazamiento. Afecta a todos los diálogos largos, no solo a este.
 - **Estado:** la sesión de capacitación abrió una sesión aparte para arreglarlo en su propia rama, sin subir todavía.
 - **Criterio de aceptación:** en 1366×650 y 1441×729, todos los diálogos dejan llegar a su botón principal.
+
+### SGI-068 · «Escalar a CX» aparece en gris en el menú
+
+- **Área:** Atención al Cliente · **Origen:** Capacitación, grabación del video de C4. Se anotó de paso y nadie lo investigó.
+- **Qué pasa:** en la grabación de C4, la opción «Escalar a CX» del menú aparecía en gris, como deshabilitada.
+- **Qué se pide:** verificar en qué casos se deshabilita. Si es a propósito, que el menú explique por qué (por ejemplo, «Ya tiene un caso abierto en CX»). Si no lo es, corregirlo.
