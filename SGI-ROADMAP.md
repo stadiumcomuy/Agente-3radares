@@ -5,7 +5,8 @@ Lista viva de lo que va apareciendo con el uso real del SGI. Acá solo se regist
 **Tipos:** `bug` (algo funciona mal) · `ux` (funciona, pero cuesta usarlo) · `func` (falta algo).
 **Prioridad:** P1 frena la operación · P2 la vuelve más lenta o propensa a errores · P3 mejora deseable.
 **Estado:** pendiente · en curso · hecho.
-**Revisión de la Capacitación:** última revisión el 15/12 a las 15:07 UTC. El curso está completo (22 capítulos, de A0 a D2) y tiene sus videos paso a paso. Ahora la sesión suma el glosario de IE (una página por IE) y una prueba final de 20 preguntas. Todo queda en commits locales de la rama `feat/curso-online`, sin subir.
+**Revisión de la Capacitación:** última revisión el 15/12 a las 16:11 UTC. El curso está completo: 22 capítulos (A0 a D2), videos paso a paso, glosario de IE y prueba final de 20 preguntas. Todo queda en commits locales de la rama `feat/curso-online`, sin subir. Las guías del curso ya se corrigieron (IE-05D, IE-02A1, SRE, cuenta de sucursal), y los videos no necesitaban cambios.
+**Ojo para las sesiones de trabajo:** según la sesión de capacitación, la carpeta del SGI en la PC de Fernando no es un repositorio git. Dos sesiones que trabajen a la vez tocan los mismos archivos, sin una copia propia cada una.
 
 ## Antes de habilitar usuarios: revisar en producción
 
@@ -55,7 +56,7 @@ Esto lo juntó la capacitación (D2, `evaluador.md`, sección 6). Nada se compro
 | SGI-024 | Widget de sucursal | bug | P2 | Aviso falso de «Sin conexión» mientras se espera la aprobación del dispositivo | pendiente |
 | SGI-025 | Widget de sucursal | bug | P2 | «No puedo» rechaza la tarea sin pedir motivo | pendiente |
 | SGI-026 | Widget de sucursal | func | P3 | Altas de dispositivo aprobadas que nunca se conectaron quedan vivas | pendiente |
-| SGI-027 | Textos y documentación | bug | P2 | Textos de pantalla y fichas de rol desactualizados (botón que no existe, paso que no existe) | pendiente |
+| SGI-027 | Textos y documentación | bug | P2 | Textos de pantalla y fichas de rol desactualizados (botón que no existe, paso que no existe) | pendiente (IE-05D en curso, sesión aparte) |
 | SGI-028 | Mesa de Logística | bug | P2 | «Requiere acción» solo muestra severidad Crítica o Alta: las de severidad Media no aparecen en ninguna columna | pendiente |
 | SGI-029 | Mesa de Logística | ux | P3 | Acciones de las tarjetas: «Resolver» igual a «Ver», «En riesgo» sin acciones, sin botón para el courier | pendiente |
 | SGI-030 | Mesa de Logística | ux | P3 | El número «Depósito 0» también cuenta los rechazos de Encuentra (IE-02A1) | pendiente (decisión) |
@@ -408,6 +409,7 @@ Esto lo juntó la capacitación (D2, `evaluador.md`, sección 6). Nada se compro
   - (C5) `docs/roles/Estefania.md` lista las IE-06 como propias y arma el día alrededor de ellas, y `soporte/_data/roles.ts` declara a Stock dueño de IE (`ieOwners: ['STOCK']`). Hoy ninguna IE es de Stock (ver SGI-040). La Ayuda del sistema dice lo mismo.
   - (C5) La descripción de la mesa de Stock, «Gestión de errores de publicación e inventario», promete más de lo que hoy hace.
   - (Glosario de IE, 15/12) En pantalla, IE-05D se llama «Responsabilidad logística ambigua», pero la regla real es que ningún courier informó nada sobre el envío. Hay que cambiar el nombre para que diga lo que detecta la regla. Ver también SGI-028, que usa ese nombre.
+    - **En curso (sesión aparte, 15/12):** la capacitación lanzó la sesión «Corregir texto de IE-05D en la pantalla». La regla real: venció el plazo de retiro, hay guía y ningún courier informó nada. El resto de SGI-027 sigue pendiente.
   - (C6) La Ayuda se contradice sobre couriers:
     - `soporte/_data/formacion.ts` dice que UES, DAC, Flex y PedidosYa están «en modo activo». En práctica figuran «sin integración». Hay que confirmar cómo están en producción.
     - `pantallas.ts` dice que los números de la Mesa Courier quedan en cero «mientras las IE de courier estén apagadas». La causa real es que esas incidencias son de Logística y CX.
@@ -441,7 +443,7 @@ Esto lo juntó la capacitación (D2, `evaluador.md`, sección 6). Nada se compro
 ### SGI-030 · El número «Depósito 0» también cuenta los rechazos de Encuentra (IE-02A1)
 
 - **Área:** Mesa de Logística · **Origen:** Capacitación, C2
-- **Qué pasa:** el contador «Depósito 0» de la mesa suma también los rechazos de Encuentra (IE-02A1). En práctica no hay ninguno, así que no se nota.
+- **Qué pasa:** el contador «Depósito 0» de la mesa suma también los rechazos de Encuentra (IE-02A1). En práctica no hay ninguno, así que no se nota. Según la capacitación (15/12), hoy la IE-02A1 está apagada, así que tampoco se va a notar en producción hasta que se encienda.
 - **Pregunta abierta:** ¿es lo que se quiere? Si no, separar los rechazos en su propio número.
 
 ### SGI-031 · El panel de cobertura consulta el stock real de Encuentra desde el ambiente de práctica
